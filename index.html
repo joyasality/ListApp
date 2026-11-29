@@ -3,57 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AppHub — Gamified Education & Tech Suite</title>
+  <title>CYBER-HUB // Futuristic Tech & Learning Interface</title>
   
   <!-- PWA & Mobile Web Meta -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#030712" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AppHub" />
+  <meta name="apple-mobile-web-app-title" content="CyberHub" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
 
-  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <!-- Google Fonts: Orbitron & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* Lenis Smooth Scroll Setup */
+    /* Lenis Smooth Scroll */
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
     .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
     .lenis.lenis-stopped { overflow: hidden; }
 
     /* ============================================================
-       GAMIFICATION UI + MODERN SAAS DESIGN SYSTEM
+       FUTURISTIC / SCI-FI HUD DESIGN SYSTEM
        ============================================================ */
     :root {
-      --bg-dark: #07090e;
-      --bg-panel: #0d121d;
-      --bg-card: #111827;
-      --bg-card-hover: #151f33;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(99, 102, 241, 0.35);
+      --void-black: #030712;
+      --cyber-panel: #070e1d;
+      --cyber-card: #0b1528;
+      --cyber-card-hover: #101f38;
+      
+      --neon-cyan: #00f5ff;
+      --neon-cyan-glow: rgba(0, 245, 255, 0.35);
+      --neon-blue: #3b82f6;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+      --neon-emerald: #10b981;
+      --neon-amber: #f59e0b;
+
+      --hud-border: rgba(0, 245, 255, 0.22);
+      --hud-border-dim: rgba(255, 255, 255, 0.08);
+      --text-glow: 0 0 12px rgba(0, 245, 255, 0.6);
       
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --text-dim: #475569;
 
-      /* Gaming Accents */
-      --xp-gold: #f59e0b;
-      --xp-gold-glow: rgba(245, 158, 11, 0.25);
-      --neon-cyan: #06b6d4;
-      --neon-emerald: #10b981;
-      --neon-purple: #8b5cf6;
-      --neon-pink: #ec4899;
-      --neon-blue: #3b82f6;
-
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --radius-pill: 9999px;
+      --font-cyber: 'Orbitron', monospace, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
     }
 
     * {
@@ -63,21 +62,34 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      background-color: var(--bg-dark);
+      font-family: var(--font-body);
+      background-color: var(--void-black);
       color: var(--text-main);
       line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      /* SaaS subtle grid background with glow */
+      /* Futuristic perspective grid & laser ambient glows */
       background-image: 
-        radial-gradient(ellipse at 50% -10%, rgba(99, 102, 241, 0.22) 0%, transparent 60%),
-        radial-gradient(ellipse at 85% 30%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(circle at 50% 0%, rgba(0, 245, 255, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 90% 40%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
+        linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      position: relative;
+    }
+
+    /* Subtle CRT Scanline overlay */
+    body::before {
+      content: " ";
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0.6;
     }
 
     .container {
@@ -86,21 +98,22 @@
       padding: 0 1.5rem;
       width: 100%;
       position: relative;
+      z-index: 2;
     }
 
-    /* TOP GAMIFIED HUD / NAVBAR */
-    .hud-bar {
+    /* TOP SCI-FI TELEMETRY HUD BAR */
+    .telemetry-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(13, 18, 29, 0.85);
+      background: rgba(3, 7, 18, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--hud-border);
       padding: 0.75rem 0;
     }
 
-    .hud-inner {
+    .telemetry-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -110,194 +123,172 @@
     .hud-brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
       text-decoration: none;
       color: #fff;
     }
 
-    .hud-logo-gem {
-      width: 32px;
-      height: 32px;
-      background: linear-gradient(135deg, #6366f1, #a855f7);
-      border-radius: 9px;
+    .hud-hex-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid var(--neon-cyan);
+      box-shadow: 0 0 12px var(--neon-cyan-glow);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.1rem;
-      box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+    }
+
+    .hud-title-wrap {
+      display: flex;
+      flex-direction: column;
     }
 
     .hud-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--font-cyber);
       font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
     }
 
-    /* Player Stats / XP HUD */
-    .player-hud {
+    .hud-status-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 0.65rem;
+      color: var(--neon-cyan);
+      letter-spacing: 0.15em;
+    }
+
+    /* System Stats Monitor */
+    .system-monitor-pill {
       display: flex;
       align-items: center;
       gap: 1.25rem;
-      background: rgba(17, 24, 39, 0.7);
-      border: 1px solid var(--border-subtle);
-      padding: 0.4rem 0.9rem;
-      border-radius: var(--radius-pill);
+      background: rgba(11, 21, 40, 0.65);
+      border: 1px solid var(--hud-border-dim);
+      padding: 0.4rem 1.1rem;
+      border-radius: 4px;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
     }
 
-    .level-badge {
+    .monitor-stat {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      font-family: 'Space Grotesk', sans-serif;
-      color: #cbd5e1;
-    }
-
-    .level-tag {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #000;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 0.15rem 0.5rem;
-      border-radius: var(--radius-pill);
-    }
-
-    .xp-meter-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 130px;
-    }
-
-    .xp-bar-bg {
-      flex: 1;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .xp-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #10b981);
-      border-radius: var(--radius-pill);
-      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
-    }
-
-    .xp-val-text {
+      gap: 0.4rem;
       font-family: ui-monospace, monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #38bdf8;
+      font-size: 0.78rem;
     }
 
-    .hud-actions {
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-emerald);
+      box-shadow: 0 0 8px var(--neon-emerald);
+      animation: neonPulse 1.8s infinite;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+
+    .hud-right-actions {
       display: flex;
       align-items: center;
       gap: 0.65rem;
     }
 
-    .btn-sound {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+    .btn-audio-toggle {
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid var(--hud-border);
+      color: var(--neon-cyan);
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       transition: all 0.2s;
     }
 
-    .btn-sound:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+    .btn-audio-toggle:hover {
+      background: rgba(0, 245, 255, 0.2);
+      box-shadow: 0 0 10px var(--neon-cyan-glow);
     }
 
-    .btn-install-hud {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    .btn-deploy-hud {
+      background: rgba(0, 245, 255, 0.12);
+      border: 1px solid var(--neon-cyan);
       color: #fff;
-      padding: 0.45rem 1rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      padding: 0.5rem 1.15rem;
+      font-family: var(--font-cyber);
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.08em;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+      gap: 0.5rem;
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.25);
+      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
       transition: all 0.2s ease;
-      font-family: inherit;
     }
 
-    .btn-install-hud:hover {
+    .btn-deploy-hud:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
       transform: translateY(-1px);
-      box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
     }
 
-    /* HERO SECTION */
+    /* HEADER */
     header {
       padding: 4.5rem 0 3rem;
       text-align: center;
     }
 
-    .quest-badge {
+    .protocol-tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      color: #a5b4fc;
-      padding: 0.35rem 1rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      gap: 0.6rem;
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid var(--hud-border);
+      color: var(--neon-cyan);
+      padding: 0.4rem 1.25rem;
+      font-family: var(--font-cyber);
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       margin-bottom: 1.5rem;
-    }
-
-    .quest-badge-pulse {
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
-      animation: pulseDot 2s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.7; }
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.15);
     }
 
     h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.3rem, 5.5vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-family: var(--font-cyber);
+      font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
       color: #fff;
       line-height: 1.15;
       margin-bottom: 1.25rem;
+      text-transform: uppercase;
     }
 
-    .glow-gradient-text {
-      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+    .holo-glow-text {
+      background: linear-gradient(135deg, #00f5ff 0%, #38bdf8 50%, #c084fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.4));
+      filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.4));
     }
 
-    /* Word reveal classes for GSAP */
+    /* GSAP Word Reveal Mask */
     .word-mask {
       display: inline-block;
       overflow: hidden;
@@ -313,251 +304,232 @@
     }
 
     .subtitle {
-      font-size: 1.125rem;
+      font-size: 1.1rem;
       color: var(--text-muted);
       max-width: 680px;
-      margin: 0 auto 2.75rem;
+      margin: 0 auto 3rem;
       font-weight: 500;
       line-height: 1.6;
     }
 
-    /* Gamified Quest Tracker Banner */
-    .quest-tracker-banner {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 3.5rem;
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    /* Futuristic HUD Telemetry Grid Cards */
+    .hud-metrics-row {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1.5rem;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
     }
 
-    .quest-tracker-banner::before {
+    .metric-terminal-box {
+      background: var(--cyber-panel);
+      border: 1px solid var(--hud-border-dim);
+      padding: 1.25rem 1.5rem;
+      position: relative;
+      text-align: left;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      transition: all 0.25s ease;
+    }
+
+    .metric-terminal-box::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(to bottom, #6366f1, #10b981);
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--neon-cyan), transparent);
     }
 
-    .tracker-header-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
+    .metric-terminal-box:hover {
+      border-color: var(--hud-border);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.15);
     }
 
-    .tracker-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .tracker-progress-text {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .tracker-bar-rail {
-      height: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-    }
-
-    .tracker-bar-val {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #6366f1, #38bdf8, #10b981);
-      border-radius: var(--radius-pill);
-      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .quest-trophy-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.5rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .trophy-icon {
-      font-size: 2rem;
-      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.5));
+    .metric-code-lbl {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
       margin-bottom: 0.25rem;
     }
 
-    .trophy-status {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.85rem;
+    .metric-main-val {
+      font-family: var(--font-cyber);
+      font-size: 1.8rem;
       font-weight: 800;
-      color: var(--xp-gold);
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
     }
 
-    /* SEARCH & FILTER CONTROLS (SaaS Dock) */
-    .controls-dock {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem;
+    .metric-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTROLS TERMINAL (SEARCH & FILTER) */
+    .controls-terminal {
+      background: var(--cyber-panel);
+      border: 1px solid var(--hud-border-dim);
+      border-radius: 4px;
+      padding: 1.35rem;
       margin-bottom: 4rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      gap: 1.25rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      position: relative;
     }
 
-    .search-row {
+    .controls-terminal::after {
+      content: '// COMMAND_PALETTE // SEARCH_FILTER_MATRIX';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.65rem;
+      color: var(--neon-cyan);
+      background: var(--void-black);
+      padding: 0 0.5rem;
+      border: 1px solid var(--hud-border);
+    }
+
+    .search-input-wrap {
       position: relative;
       width: 100%;
     }
 
     .search-input {
       width: 100%;
-      padding: 0.85rem 1.25rem 0.85rem 3rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      background: rgba(17, 24, 39, 0.8);
+      padding: 0.9rem 1.25rem 0.9rem 3.2rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.92rem;
+      border: 1px solid var(--hud-border-dim);
+      border-radius: 4px;
+      background: rgba(3, 7, 18, 0.85);
       color: #fff;
       outline: none;
-      font-family: inherit;
       transition: all 0.2s ease;
     }
 
     .search-input:focus {
-      border-color: #6366f1;
-      background: rgba(17, 24, 39, 1);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px var(--neon-cyan-glow);
     }
 
-    .search-icon-svg {
+    .search-prefix-txt {
       position: absolute;
       left: 1.1rem;
       top: 50%;
       transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
-      color: var(--text-dim);
+      font-family: ui-monospace, monospace;
+      font-size: 0.85rem;
+      color: var(--neon-cyan);
+      font-weight: 700;
       pointer-events: none;
     }
 
-    .filter-tabs {
+    .filter-hud-tabs {
       display: flex;
       flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .filter-tab-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hud-border-dim);
+      padding: 0.45rem 1.15rem;
+      font-family: var(--font-cyber);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      color: var(--text-muted);
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
       gap: 0.5rem;
     }
 
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      padding: 0.45rem 1.1rem;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      color: var(--text-muted);
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+    .filter-tab-btn:hover {
+      border-color: var(--neon-cyan);
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
     }
 
-    .filter-btn.active {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    .filter-tab-btn.active {
+      background: rgba(0, 245, 255, 0.15);
+      border-color: var(--neon-cyan);
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 15px var(--neon-cyan-glow);
     }
 
-    .pill-count {
-      font-size: 0.72rem;
-      padding: 0.1rem 0.45rem;
-      border-radius: var(--radius-pill);
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .tab-counter {
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: var(--neon-cyan);
     }
 
-    /* CATEGORY SECTORS (REALMS) */
-    .category-section {
+    /* SECTORS */
+    .sector-block {
       margin-bottom: 4.5rem;
     }
 
-    .category-section.hidden {
+    .sector-block.hidden {
       display: none;
     }
 
-    .sector-header {
+    .sector-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1.75rem;
       padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border-subtle);
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      border-bottom: 1px solid var(--hud-border);
+      position: relative;
+    }
+
+    .sector-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 120px;
+      height: 2px;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 10px var(--neon-cyan);
     }
 
     .sector-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.5rem;
+      font-family: var(--font-cyber);
+      font-size: 1.4rem;
       font-weight: 800;
       color: #fff;
+      letter-spacing: 0.06em;
       display: flex;
       align-items: center;
       gap: 0.75rem;
     }
 
-    .sector-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
+    .sector-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--neon-cyan);
+      border: 1px solid var(--hud-border);
+      background: rgba(0, 245, 255, 0.05);
+      padding: 0.25rem 0.65rem;
+      border-radius: 2px;
     }
-
-    /* Sector Badges */
-    .sector-blue .sector-badge { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); }
-    .sector-cyan .sector-badge { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border-color: rgba(6, 182, 212, 0.3); }
-    .sector-emerald .sector-badge { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
-    .sector-pink .sector-badge { background: rgba(236, 72, 153, 0.15); color: #f472b6; border-color: rgba(236, 72, 153, 0.3); }
 
     /* CARDS GRID */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 1.5rem;
+      gap: 1.6rem;
     }
 
-    /* GAMIFIED CARD COMPONENT */
-    .game-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+    /* FUTURISTIC HOLO CARD */
+    .holo-card {
+      background: var(--cyber-card);
+      border: 1px solid var(--hud-border-dim);
       padding: 1.6rem;
       display: flex;
       flex-direction: column;
@@ -565,99 +537,83 @@
       position: relative;
       text-decoration: none;
       color: inherit;
-      overflow: hidden;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform, opacity;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
-    .game-card::after {
-      content: '';
+    /* Sci-Fi Corner Brackets */
+    .holo-card::before {
+      content: '┌';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      opacity: 0.6;
-      transition: opacity 0.2s ease;
+      top: 5px; left: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--neon-cyan);
+      opacity: 0.4;
+      pointer-events: none;
     }
 
-    .game-card.theme-blue::after { background: linear-gradient(90deg, #3b82f6, #6366f1); }
-    .game-card.theme-cyan::after { background: linear-gradient(90deg, #06b6d4, #10b981); }
-    .game-card.theme-emerald::after { background: linear-gradient(90deg, #10b981, #f59e0b); }
-    .game-card.theme-pink::after { background: linear-gradient(90deg, #ec4899, #8b5cf6); }
-
-    .game-card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.7), 0 0 25px rgba(99, 102, 241, 0.15);
+    .holo-card:hover {
+      background: var(--cyber-card-hover);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 245, 255, 0.25);
     }
 
-    .card-top-meta {
+    .card-telemetry-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1.25rem;
     }
 
-    .card-rarity-chip {
-      font-size: 0.7rem;
-      font-weight: 800;
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-pill);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .rarity-legendary { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .rarity-epic { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
-    .rarity-rare { background: rgba(6, 182, 212, 0.15); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.3); }
-
-    .card-xp-reward {
+    .card-id-badge {
       font-family: ui-monospace, monospace;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid var(--hud-border);
       padding: 0.2rem 0.55rem;
-      border-radius: var(--radius-sm);
     }
 
-    .card-body-zone {
+    .card-host-tag {
+      font-family: var(--font-cyber);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.55rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--hud-border-dim);
+      color: #cbd5e1;
+    }
+
+    .card-content-area {
       margin-bottom: 1.5rem;
     }
 
     .card-title-row {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       margin-bottom: 0.45rem;
     }
 
     .card-title-text {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.3rem;
+      font-family: var(--font-cyber);
+      font-size: 1.25rem;
       font-weight: 700;
       color: #fff;
-      line-height: 1.2;
+      letter-spacing: 0.03em;
     }
 
-    .app-status-indicator {
-      width: 7px;
-      height: 7px;
+    .card-status-blip {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #64748b;
-      display: inline-block;
-      transition: all 0.3s ease;
-    }
-
-    .app-status-indicator.visited {
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 6px var(--neon-cyan);
     }
 
     .card-desc {
@@ -665,29 +621,26 @@
       color: var(--text-muted);
       line-height: 1.55;
       margin-bottom: 1rem;
-      font-weight: 500;
     }
 
-    .url-chip-saas {
+    .url-chip-terminal {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-family: ui-monospace, SFMono-Regular, monospace;
+      gap: 0.5rem;
+      font-family: ui-monospace, monospace;
       font-size: 0.78rem;
-      font-weight: 500;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-subtle);
-      color: #94a3b8;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--hud-border-dim);
+      color: #7dd3fc;
       padding: 0.3rem 0.7rem;
-      border-radius: var(--radius-sm);
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .card-actions-zone {
-      border-top: 1px solid var(--border-subtle);
+    .card-actions-area {
+      border-top: 1px solid var(--hud-border-dim);
       padding-top: 1.15rem;
       display: flex;
       align-items: center;
@@ -695,82 +648,57 @@
       gap: 0.5rem;
     }
 
-    .btn-launch-quest {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.55rem 1.15rem;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.85rem;
-      font-family: 'Space Grotesk', sans-serif;
-      text-decoration: none;
+    .btn-warp-launch {
+      background: rgba(0, 245, 255, 0.12);
+      border: 1px solid var(--neon-cyan);
       color: #fff;
+      padding: 0.55rem 1.15rem;
+      font-family: var(--font-cyber);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.25);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .btn-launch-quest:hover {
-      background: linear-gradient(135deg, #4338ca, #4f46e5);
+    .btn-warp-launch:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
       transform: translateY(-2px);
-      box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
     }
 
-    .btn-launch-quest.completed {
-      background: linear-gradient(135deg, #059669, #10b981);
-      box-shadow: 0 0 15px rgba(16, 185, 129, 0.35);
-    }
-
-    .btn-copy-saas {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      padding: 0.55rem 0.85rem;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.78rem;
-      cursor: pointer;
-      font-family: inherit;
+    .btn-copy-terminal {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hud-border-dim);
       color: var(--text-muted);
+      padding: 0.55rem 0.85rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
       transition: all 0.2s ease;
     }
 
-    .btn-copy-saas:hover {
-      background: rgba(255, 255, 255, 0.1);
+    .btn-copy-terminal:hover {
+      border-color: var(--neon-cyan);
       color: #fff;
     }
 
-    /* FLOATING XP PARTICLE ANIMATION */
-    .xp-float {
-      position: fixed;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fbbf24;
-      text-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
-      pointer-events: none;
-      z-index: 9999;
-      animation: floatUp 1s ease-out forwards;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 0; transform: translateY(0) scale(0.8); }
-      20% { opacity: 1; transform: translateY(-15px) scale(1.2); }
-      100% { opacity: 0; transform: translateY(-50px) scale(1); }
-    }
-
-    /* PWA INSTALL MODAL (GAMIFIED QUEST STYLE) */
-    .modal-overlay {
+    /* PWA SCI-FI DEPLOYMENT MODAL */
+    .pwa-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 11, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(2, 6, 17, 0.88);
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -781,25 +709,25 @@
       transition: opacity 0.25s ease;
     }
 
-    .modal-overlay.active {
+    .pwa-modal-overlay.active {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .modal-box {
-      background: #0f172a;
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.2);
+    .pwa-modal-box {
+      background: var(--cyber-panel);
+      border: 1px solid var(--neon-cyan);
+      box-shadow: 0 0 40px rgba(0, 245, 255, 0.3);
       max-width: 480px;
       width: 100%;
-      padding: 2rem;
+      padding: 2.2rem;
       position: relative;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
       transform: translateY(20px) scale(0.96);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s ease;
     }
 
-    .modal-overlay.active .modal-box {
+    .pwa-modal-overlay.active .pwa-modal-box {
       transform: translateY(0) scale(1);
     }
 
@@ -807,90 +735,71 @@
       position: absolute;
       top: 1.25rem;
       right: 1.25rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-subtle);
-      color: #94a3b8;
+      background: transparent;
+      border: 1px solid var(--hud-border);
+      color: var(--neon-cyan);
       width: 32px;
       height: 32px;
-      border-radius: 50%;
+      font-family: var(--font-cyber);
       font-size: 1rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
     }
 
-    .modal-close-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-    }
-
-    .modal-step {
+    .modal-step-row {
       display: flex;
       align-items: flex-start;
       gap: 0.85rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      padding: 0.9rem 1rem;
-      border-radius: var(--radius-md);
-      margin-top: 0.75rem;
+      background: rgba(0, 245, 255, 0.04);
+      border: 1px solid var(--hud-border-dim);
+      padding: 0.85rem 1rem;
+      margin-top: 0.85rem;
     }
 
-    .step-badge {
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      color: #fff;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
+    .step-hex-num {
+      font-family: var(--font-cyber);
       font-size: 0.75rem;
-      flex-shrink: 0;
+      color: var(--neon-cyan);
+      border: 1px solid var(--hud-border);
+      padding: 0.2rem 0.5rem;
+      background: rgba(0, 245, 255, 0.1);
     }
 
-    .step-desc {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-
-    .btn-install-primary {
+    .modal-btn-execute {
       width: 100%;
-      background: linear-gradient(135deg, #10b981, #059669);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
+      background: var(--neon-cyan);
+      color: #000;
+      border: none;
       padding: 0.85rem;
-      border-radius: var(--radius-sm);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
+      font-family: var(--font-cyber);
+      font-size: 0.92rem;
       font-weight: 800;
+      letter-spacing: 0.1em;
       cursor: pointer;
-      margin-top: 1.25rem;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+      margin-top: 1.35rem;
+      box-shadow: 0 0 20px var(--neon-cyan-glow);
       transition: all 0.2s ease;
     }
 
-    .btn-install-primary:hover {
+    .modal-btn-execute:hover {
+      box-shadow: 0 0 35px var(--neon-cyan);
       transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
     }
 
-    /* TOAST NOTIFICATION */
-    .toast-saas {
+    /* TOAST */
+    .toast-hud {
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      background: #1e293b;
-      border: 1px solid rgba(99, 102, 241, 0.4);
+      background: var(--cyber-panel);
+      border: 1px solid var(--neon-cyan);
       color: #fff;
-      padding: 0.85rem 1.35rem;
-      border-radius: var(--radius-md);
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.25);
+      padding: 0.85rem 1.4rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.85rem;
+      box-shadow: 0 0 25px var(--neon-cyan-glow);
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -901,7 +810,7 @@
       z-index: 2000;
     }
 
-    .toast-saas.show {
+    .toast-hud.show {
       opacity: 1;
       transform: translateY(0);
     }
@@ -910,9 +819,8 @@
     .empty-state {
       text-align: center;
       padding: 4rem 1.5rem;
-      background: var(--bg-panel);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: var(--cyber-panel);
+      border: 1px dashed var(--hud-border);
       margin-bottom: 4rem;
       display: none;
     }
@@ -923,41 +831,37 @@
 
     /* FOOTER */
     footer {
-      border-top: 1px solid var(--border-subtle);
-      background: #06090e;
+      border-top: 1px solid var(--hud-border-dim);
+      background: rgba(3, 7, 18, 0.95);
       padding: 3.5rem 0;
       margin-top: auto;
       text-align: center;
     }
 
-    .footer-pill {
+    .footer-pill-tech {
       display: inline-block;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #a5b4fc;
+      font-family: var(--font-cyber);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--neon-cyan);
+      border: 1px solid var(--hud-border);
+      background: rgba(0, 245, 255, 0.06);
       padding: 0.3rem 0.9rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
       margin-bottom: 1rem;
     }
 
-    /* Responsive adjustments */
+    /* Responsive */
     @media (max-width: 768px) {
-      .quest-tracker-banner {
-        grid-template-columns: 1fr;
-      }
-      .player-hud {
+      .system-monitor-pill {
         display: none;
       }
       .cards-grid {
         grid-template-columns: 1fr;
       }
-      .controls-dock {
+      .controls-terminal {
         padding: 1rem;
       }
-      .filter-tabs {
+      .filter-hud-tabs {
         overflow-x: auto;
         padding-bottom: 0.25rem;
       }
@@ -979,35 +883,35 @@
 </head>
 <body>
 
-  <!-- Top Gamified HUD Navbar -->
-  <nav class="hud-bar">
-    <div class="container hud-inner">
+  <!-- Top Futuristic Telemetry HUD Bar -->
+  <nav class="telemetry-nav">
+    <div class="container telemetry-inner">
       <a href="#" class="hud-brand">
-        <div class="hud-logo-gem">🎮</div>
-        <span class="hud-title">APPHUB<span style="color:#6366f1;">.OS</span></span>
+        <div class="hud-hex-icon">✦</div>
+        <div class="hud-title-wrap">
+          <span class="hud-title">CYBER-HUB</span>
+          <span class="hud-status-tag">STATUS // PROTOCOL_ONLINE</span>
+        </div>
       </a>
 
-      <!-- Gamified Player XP Bar -->
-      <div class="player-hud">
-        <div class="level-badge">
-          <span>RANK:</span>
-          <span class="level-tag" id="hud-level-text">LVL 1 NOVICE</span>
+      <!-- Telemetry Stats Monitor -->
+      <div class="system-monitor-pill">
+        <div class="monitor-stat">
+          <span class="pulse-dot"></span>
+          <span>SYS_LATENCY: <strong style="color:var(--neon-emerald);">14MS</strong></span>
         </div>
-        <div class="xp-meter-wrap">
-          <div class="xp-bar-bg">
-            <div class="xp-bar-fill" id="hud-xp-fill"></div>
-          </div>
-          <span class="xp-val-text" id="hud-xp-text">0 / 550 XP</span>
+        <div class="monitor-stat">
+          <span>NODES: <strong style="color:var(--neon-cyan);">11 ONLINE</strong></span>
         </div>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="hud-actions">
-        <button class="btn-sound" id="btn-sound" onclick="toggleAudio()" title="Sound FX Toggle">
+      <!-- Action Controls -->
+      <div class="hud-right-actions">
+        <button class="btn-audio-toggle" id="btn-sound" onclick="toggleAudio()" title="Toggle Cyber Audio FX">
           🔊
         </button>
-        <button class="btn-install-hud" id="install-btn" onclick="openInstallModal()">
-          <span>📲 Pasang App</span>
+        <button class="btn-deploy-hud" id="install-btn" onclick="openInstallModal()">
+          <span>INITIALIZE PWA</span>
         </button>
       </div>
     </div>
@@ -1016,433 +920,428 @@
   <div class="container">
     <!-- Header -->
     <header>
-      <div class="quest-badge">
-        <span class="quest-badge-pulse"></span>
-        <span>SYSTEM ONLINE • 11 MISSIONS ACTIVE</span>
+      <div class="protocol-tag">
+        <span>[ NEURAL_GRID // v2.6.4 ACTIVATED ]</span>
       </div>
-      <!-- GSAP Animated Title (Word-by-word) -->
-      <h1 id="hero-title" class="word-reveal-title">Ekosistem Aplikasi <span class="glow-gradient-text">Edukasi & Interaktif</span></h1>
+      <!-- GSAP Animated Title (Word by Word) -->
+      <h1 id="hero-title" class="word-reveal-title">Portal Ekosistem <span class="holo-glow-text">Teknologi & Edukasi</span></h1>
       <p class="subtitle">
-        Jelajahi dan buka setiap portal untuk mengumpulkan XP, menaikkan rank level, dan membuka akses langsung ke semua media pembelajaran serta game.
+        Matriks antarmuka terpadu untuk 11 modul pembelajaran cerdas, simulasi jaringan, pengujian terenkripsi, dan game edukasi komputasional.
       </p>
 
-      <!-- Gamified Quest Tracker Progress Banner -->
-      <div class="quest-tracker-banner">
-        <div>
-          <div class="tracker-header-wrap">
-            <span style="font-size: 1.4rem;">🎯</span>
-            <h3 class="tracker-title">Quest Progress: Master Explorer</h3>
-          </div>
-          <p class="tracker-progress-text" id="quest-status-text">
-            Selesaikan quest dengan membuka 11 aplikasi di bawah untuk meraih gelar Master.
-          </p>
-          <div class="tracker-bar-rail">
-            <div class="tracker-bar-val" id="quest-tracker-fill"></div>
-          </div>
+      <!-- HUD Telemetry Metrics Overview -->
+      <div class="hud-metrics-row">
+        <div class="metric-terminal-box">
+          <div class="metric-code-lbl">[SYS_MODULES]</div>
+          <div class="metric-main-val">11 NODES</div>
+          <div class="metric-desc">Aplikasi Siap Akses</div>
         </div>
-
-        <div class="quest-trophy-box">
-          <div class="trophy-icon" id="trophy-icon">🏆</div>
-          <div class="trophy-status" id="trophy-status">0 / 11 UNLOCKED</div>
+        <div class="metric-terminal-box">
+          <div class="metric-code-lbl">[SECTORS]</div>
+          <div class="metric-main-val">04 SECTORS</div>
+          <div class="metric-desc">Klaster Klasifikasi Terpetakan</div>
+        </div>
+        <div class="metric-terminal-box">
+          <div class="metric-code-lbl">[DEPLOY_TYPE]</div>
+          <div class="metric-main-val">PWA READY</div>
+          <div class="metric-desc">Pintasan Layar Utama HP Aktif</div>
         </div>
       </div>
     </header>
 
-    <!-- Search & Filter Dock -->
-    <div class="controls-dock">
-      <div class="search-row">
-        <svg class="search-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+    <!-- Controls Terminal (Search & Filter) -->
+    <div class="controls-terminal">
+      <div class="search-input-wrap">
+        <span class="search-prefix-txt">>_</span>
         <input 
           type="text" 
           id="search-input" 
           class="search-input" 
-          placeholder="Cari misi aplikasi, platform hosting, atau modul materi..." 
+          placeholder="QUERY_NODE // cari nama aplikasi, domain (vercel, github, sites)..." 
         />
       </div>
 
-      <div class="filter-tabs" id="filter-tabs">
-        <button class="filter-btn active" data-filter="all">
-          <span>Semua Realm</span> <span class="pill-count">11</span>
+      <div class="filter-hud-tabs" id="filter-tabs">
+        <button class="filter-tab-btn active" data-filter="all">
+          <span>ALL_NODES</span> <span class="tab-counter">[11]</span>
         </button>
-        <button class="filter-btn" data-filter="learning">
-          <span>📚 Academy Core</span> <span class="pill-count">2</span>
+        <button class="filter-tab-btn" data-filter="learning">
+          <span>SEC_01: LEARNING</span> <span class="tab-counter">[02]</span>
         </button>
-        <button class="filter-btn" data-filter="interactive">
-          <span>⚡ Cyber Lab</span> <span class="pill-count">2</span>
+        <button class="filter-tab-btn" data-filter="interactive">
+          <span>SEC_02: SIMULATION</span> <span class="tab-counter">[02]</span>
         </button>
-        <button class="filter-btn" data-filter="evaluasi">
-          <span>📊 Evaluation Arena</span> <span class="pill-count">3</span>
+        <button class="filter-tab-btn" data-filter="evaluasi">
+          <span>SEC_03: TELEMETRY</span> <span class="tab-counter">[03]</span>
         </button>
-        <button class="filter-btn" data-filter="games">
-          <span>🕹️ Arcade Zone</span> <span class="pill-count">4</span>
+        <button class="filter-tab-btn" data-filter="games">
+          <span>SEC_04: CYBER_ARCADE</span> <span class="tab-counter">[04]</span>
         </button>
       </div>
     </div>
 
     <!-- Empty Search State -->
     <div class="empty-state" id="empty-state">
-      <div style="font-size: 3rem; margin-bottom: 0.5rem;">🛸</div>
-      <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; color: #fff; margin-bottom: 0.5rem;">Target Tidak Terdeteksi</h3>
-      <p style="font-weight: 500; color: #94a3b8;">Coba gunakan kata kunci pencarian yang lain.</p>
+      <div style="font-size: 3rem; margin-bottom: 0.5rem; color: var(--neon-cyan);">⚠</div>
+      <h3 style="font-family: var(--font-cyber); font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem;">TARGET_NODE_NOT_FOUND</h3>
+      <p style="font-family: ui-monospace, monospace; color: var(--text-muted); font-size: 0.9rem;">No matching frequency detected. Re-verify search query parameters.</p>
     </div>
 
-    <!-- MAIN APP SECTIONS (REALMS) -->
+    <!-- MAIN APP SECTORS -->
     <main id="app-sections">
 
       <!-- ==========================================
-           REALM 1: ACADEMY CORE (MANAJEMEN PEMBELAJARAN)
+           SECTOR 01: LEARNING & TEACHER CORE
            ========================================== -->
-      <section class="category-section sector-blue" data-category="learning">
-        <div class="sector-header">
+      <section class="sector-block" data-category="learning">
+        <div class="sector-banner">
           <h2 class="sector-title">
-            <span>📚</span>
-            <span class="word-reveal-title">Realm 01: Academy Core & Teacher Suite</span>
+            <span style="color: var(--neon-cyan);">✦</span>
+            <span class="word-reveal-title">SECTOR 01: ACADEMY_CORE & TEACHER_SUITE</span>
           </h2>
-          <span class="sector-badge">2 MISSIONS</span>
+          <span class="sector-tag">[02 ACTIVE NODES]</span>
         </div>
 
         <div class="cards-grid">
           <!-- 1. LMS -->
-          <div class="game-card theme-blue" data-app-id="app-1" data-title="lms enjoylab platform belajar e-learning online vercel" data-category="learning">
+          <div class="holo-card" data-title="lms enjoylab platform belajar e-learning online vercel" data-category="learning">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-legendary">★ LEGENDARY LMS</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_01 // LMS</span>
+                <span class="card-host-tag">VERCEL_EDGE</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-1"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">LMS Enjoylab</h3>
                 </div>
-                <p class="card-desc">Sistem Manajemen Pembelajaran digital untuk penugasan terstruktur, materi interaktif, dan kelas daring terintegrasi.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 enjoylab.vercel.app</span>
+                <p class="card-desc">Sistem Manajemen Pembelajaran digital komprehensif untuk pengorganisasian modul silabus, tugas daring, dan evaluasi terpadu.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://enjoylab.vercel.app</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://enjoylab.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-1', 'LMS Enjoylab', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://enjoylab.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://enjoylab.vercel.app')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://enjoylab.vercel.app')">COPY_URL</button>
             </div>
           </div>
 
           <!-- 2. Siap Guru -->
-          <div class="game-card theme-blue" data-app-id="app-2" data-title="siap guru spguru portal perangkat ajar guru rpp google sites" data-category="learning">
+          <div class="holo-card" data-title="siap guru spguru portal perangkat ajar guru rpp google sites" data-category="learning">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-epic">✦ EPIC PORTAL</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_02 // TEACHER</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-2"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">Siap Guru</h3>
                 </div>
-                <p class="card-desc">Portal manajemen administrasi pendidik, modul kurikulum, jadwal ajar, dan instrumen penilaian guru profesional.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/spguru</span>
+                <p class="card-desc">Portal kendali perangkat ajar pedagogik pendidik, administrasi modul ajar, dan kalender operasional pengajaran.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/spguru</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/spguru" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-2', 'Siap Guru', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/spguru" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/spguru')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/spguru')">COPY_URL</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==========================================
-           REALM 2: CYBER LAB (SIMULASI & PEMROGRAMAN)
+           SECTOR 02: NEURAL SIMULATION & CODE ENGINE
            ========================================== -->
-      <section class="category-section sector-cyan" data-category="interactive">
-        <div class="sector-header">
+      <section class="sector-block" data-category="interactive">
+        <div class="sector-banner">
           <h2 class="sector-title">
-            <span>⚡</span>
-            <span class="word-reveal-title">Realm 02: Cyber Lab & Logic Engine</span>
+            <span style="color: var(--neon-cyan);">✦</span>
+            <span class="word-reveal-title">SECTOR 02: NEURAL_SIMULATION & CODE_ENGINE</span>
           </h2>
-          <span class="sector-badge">2 MISSIONS</span>
+          <span class="sector-tag">[02 ACTIVE NODES]</span>
         </div>
 
         <div class="cards-grid">
           <!-- 3. Simulasi Jaringan -->
-          <div class="game-card theme-cyan" data-app-id="app-3" data-title="simulasi jaringan joyasality simulator topologi network cisco github pages" data-category="interactive">
+          <div class="holo-card" data-title="simulasi jaringan joyasality simulator topologi network cisco github pages" data-category="interactive">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-legendary">★ TECH SIMULATOR</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_03 // SIMULATOR</span>
+                <span class="card-host-tag">GITHUB_PAGES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-3"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">Simulasi Jaringan</h3>
                 </div>
-                <p class="card-desc">Media laboratorium simulasi topologi jaringan komputer, perutean paket IP data, dan arsitektur pengalamatan jaringan.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 joyasality.github.io/simulasijaringan</span>
+                <p class="card-desc">Laboratorium virtual simulasi topologi jaringan komputer, perutean paket IP data, dan pemetaan arsitektur protokol.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://joyasality.github.io/simulasijaringan</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://joyasality.github.io/simulasijaringan" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-3', 'Simulasi Jaringan', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://joyasality.github.io/simulasijaringan" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://joyasality.github.io/simulasijaringan')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://joyasality.github.io/simulasijaringan')">COPY_URL</button>
             </div>
           </div>
 
           <!-- 4. Koding App -->
-          <div class="game-card theme-cyan" data-app-id="app-4" data-title="koding app codjam coding logika pemrograman algoritma google sites" data-category="interactive">
+          <div class="holo-card" data-title="koding app codjam coding logika pemrograman algoritma google sites" data-category="interactive">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-rare">◆ CODE MODULE</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_04 // COMPUTE</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-4"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">Koding App (Codjam)</h3>
                 </div>
-                <p class="card-desc">Modul praktik interaktif pengenalan dasar algoritma pemrograman dan tantangan pemecahan masalah komputasi.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/codjam</span>
+                <p class="card-desc">Modul interaktif latihan logika pemrograman dasar, sintaksis algoritma, dan tantangan problem-solving komputasi.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/codjam</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/codjam" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-4', 'Koding App', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/codjam" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/codjam')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/codjam')">COPY_URL</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==========================================
-           REALM 3: EVALUATION ARENA (EVALUASI & AKADEMIK)
+           SECTOR 03: EVALUATION & TELEMETRY
            ========================================== -->
-      <section class="category-section sector-emerald" data-category="evaluasi">
-        <div class="sector-header">
+      <section class="sector-block" data-category="evaluasi">
+        <div class="sector-banner">
           <h2 class="sector-title">
-            <span>📊</span>
-            <span class="word-reveal-title">Realm 03: Evaluation Arena & Rank Stats</span>
+            <span style="color: var(--neon-cyan);">✦</span>
+            <span class="word-reveal-title">SECTOR 03: EVALUATION_ARENA & METRICS</span>
           </h2>
-          <span class="sector-badge">3 MISSIONS</span>
+          <span class="sector-tag">[03 ACTIVE NODES]</span>
         </div>
 
         <div class="cards-grid">
           <!-- 5. Aplikasi Ujian -->
-          <div class="game-card theme-emerald" data-app-id="app-5" data-title="aplikasi ujian apptes cbt ujian online tes penilaian google sites" data-category="evaluasi">
+          <div class="holo-card" data-title="aplikasi ujian apptes cbt ujian online tes penilaian google sites" data-category="evaluasi">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-epic">✦ CBT SYSTEM</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_05 // CBT_TEST</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-5"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">Aplikasi Ujian</h3>
                 </div>
-                <p class="card-desc">Sistem Computer Based Test (CBT) responsif untuk pelaksanaan asesmen capaian belajar dan kuis berkala mandiri.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/apptes</span>
+                <p class="card-desc">Sistem Computer Based Test (CBT) terenkripsi untuk pelaksanaan penilaian berkala, asesmen capaian, dan ujian semester.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/apptes</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/apptes" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-5', 'Aplikasi Ujian', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/apptes" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/apptes')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/apptes')">COPY_URL</button>
             </div>
           </div>
 
           <!-- 6. ProgresAkademik -->
-          <div class="game-card theme-emerald" data-app-id="app-6" data-title="progresakademik cekrapor rapor hasil belajar nilai siswa google sites" data-category="evaluasi">
+          <div class="holo-card" data-title="progresakademik cekrapor rapor hasil belajar nilai siswa google sites" data-category="evaluasi">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-rare">◆ REPORT TRACKER</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_06 // TELEMETRY</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-6"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">ProgresAkademik</h3>
                 </div>
-                <p class="card-desc">Portal pengecekan capaian kemajuan belajar serta riwayat rekapitulasi nilai rapor siswa secara transparan.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/cekrapor</span>
+                <p class="card-desc">Portal audit capaian hasil belajar dan riwayat nilai rapor siswa secara transparan, terukur, dan akurat.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/cekrapor</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/cekrapor" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-6', 'ProgresAkademik', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/cekrapor" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/cekrapor')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/cekrapor')">COPY_URL</button>
             </div>
           </div>
 
           <!-- 7. CekNilai-App -->
-          <div class="game-card theme-emerald" data-app-id="app-7" data-title="ceknilai-app nilaicek cek nilai transparansi skor tugas netlify" data-category="evaluasi">
+          <div class="holo-card" data-title="ceknilai-app nilaicek cek nilai transparansi skor tugas netlify" data-category="evaluasi">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-rare">◆ INSTANT SCORE</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_07 // QUICK_QUERY</span>
+                <span class="card-host-tag">NETLIFY_CORE</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-7"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">CekNilai-App</h3>
                 </div>
-                <p class="card-desc">Aplikasi pengecekan nilai tugas dan praktikum dengan respon cepat dan antarmuka yang bersih.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 nilaicek-app.netlify.app</span>
+                <p class="card-desc">Antarmuka instan perayap skor praktikum dan rekapitulasi evaluasi tugas siswa dengan kecepatan komputasi tinggi.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://nilaicek-app.netlify.app</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://nilaicek-app.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-7', 'CekNilai-App', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://nilaicek-app.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://nilaicek-app.netlify.app')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://nilaicek-app.netlify.app')">COPY_URL</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==========================================
-           REALM 4: ARCADE ZONE (GAME & KUIS EDUKASI)
+           SECTOR 04: CYBER ARCADE & COGNITIVE QUEST
            ========================================== -->
-      <section class="category-section sector-pink" data-category="games">
-        <div class="sector-header">
+      <section class="sector-block" data-category="games">
+        <div class="sector-banner">
           <h2 class="sector-title">
-            <span>🕹️</span>
-            <span class="word-reveal-title">Realm 04: Arcade Zone & Brain Quests</span>
+            <span style="color: var(--neon-cyan);">✦</span>
+            <span class="word-reveal-title">SECTOR 04: CYBER_ARCADE & COGNITIVE_QUEST</span>
           </h2>
-          <span class="sector-badge">4 MISSIONS</span>
+          <span class="sector-tag">[04 ACTIVE NODES]</span>
         </div>
 
         <div class="cards-grid">
           <!-- 8. Hangoroo Games -->
-          <div class="game-card theme-pink" data-app-id="app-8" data-title="hangoroo games tebak kata asah otak kuis game google sites" data-category="games">
+          <div class="holo-card" data-title="hangoroo games tebak kata asah otak kuis game google sites" data-category="games">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-legendary">★ ARCADE RETRO</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_08 // RETRO_GAME</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-8"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">Hangoroo Games</h3>
                 </div>
-                <p class="card-desc">Game tebak huruf dan susunan kata adaptasi klasik untuk melatih ketangkasan wawasan dan memori istilah materi.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/hangorogame</span>
+                <p class="card-desc">Game tebak huruf dan adaptasi kuis kosakata materi untuk menguji reflek daya ingat dan penalaran istilah sains.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/hangorogame</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/hangorogame" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-8', 'Hangoroo Games', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/hangorogame" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/hangorogame')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/hangorogame')">COPY_URL</button>
             </div>
           </div>
 
           <!-- 9. Kuis Cari Kata -->
-          <div class="game-card theme-pink" data-app-id="app-9" data-title="kuis cari kata carikatalab word search puzzle kuis google sites" data-category="games">
+          <div class="holo-card" data-title="kuis cari kata carikatalab word search puzzle kuis google sites" data-category="games">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-epic">✦ WORD PUZZLE</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_09 // WORD_MATRIX</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-9"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">Kuis Cari Kata</h3>
                 </div>
-                <p class="card-desc">Permainan pencarian kosakata dan istilah kunci tersembunyi di dalam susunan matriks huruf interaktif.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/carikatalab</span>
+                <p class="card-desc">Puzzle matriks huruf pengurai terminologi materi pembelajaran dengan tantangan pencarian cepat multi-arah.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/carikatalab</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/carikatalab" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-9', 'Kuis Cari Kata', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/carikatalab" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/carikatalab')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/carikatalab')">COPY_URL</button>
             </div>
           </div>
 
           <!-- 10. TTS Kuis -->
-          <div class="game-card theme-pink" data-app-id="app-10" data-title="tts kuis teka teki silang crossword kuis google sites" data-category="games">
+          <div class="holo-card" data-title="tts kuis teka teki silang crossword kuis google sites" data-category="games">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-epic">✦ CROSSWORD</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_10 // CROSS_LOGIC</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-10"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">TTS Kuis</h3>
                 </div>
-                <p class="card-desc">Teka-teki silang digital dengan petunjuk mendatar dan menurun untuk menguji pemahaman konsep silabus.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/tts-quiz</span>
+                <p class="card-desc">Teka-teki silang digital interaktif berstandar silabus untuk menguji pemahaman definisi konsep dan fakta keilmuan.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/tts-quiz</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/tts-quiz" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-10', 'TTS Kuis', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/tts-quiz" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/tts-quiz')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/tts-quiz')">COPY_URL</button>
             </div>
           </div>
 
           <!-- 11. Kuis Cocok Kata -->
-          <div class="game-card theme-pink" data-app-id="app-11" data-title="kuis cocok kata matchkata jodohkan istilah definisi kuis google sites" data-category="games">
+          <div class="holo-card" data-title="kuis cocok kata matchkata jodohkan istilah definisi kuis google sites" data-category="games">
             <div>
-              <div class="card-top-meta">
-                <span class="card-rarity-chip rarity-rare">◆ MATCHING GAME</span>
-                <span class="card-xp-reward">+50 XP</span>
+              <div class="card-telemetry-header">
+                <span class="card-id-badge">NODE_11 // SYNAPSE_MATCH</span>
+                <span class="card-host-tag">GOOGLE_SITES</span>
               </div>
-              <div class="card-body-zone">
+              <div class="card-content-area">
                 <div class="card-title-row">
-                  <span class="app-status-indicator" id="status-app-11"></span>
+                  <span class="card-status-blip"></span>
                   <h3 class="card-title-text">Kuis Cocok Kata</h3>
                 </div>
-                <p class="card-desc">Game mencocokkan definisi dan fungsi pasangan istilah secara dinamis yang memperkuat pemahaman logika.</p>
-                <div class="url-chip-saas">
-                  <span>🌐 sites.google.com/view/matchkata</span>
+                <p class="card-desc">Permainan pengkoneksi sinapsis istilah dan deskripsi fungsi yang melatih penalaran asosiasi logika siswa.</p>
+                <div class="url-chip-terminal">
+                  <span>> https://sites.google.com/view/matchkata</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-zone">
-              <a href="https://sites.google.com/view/matchkata" target="_blank" rel="noopener noreferrer" class="btn-launch-quest" onclick="trackLaunch('app-11', 'Kuis Cocok Kata', event)">
-                <span>Mulai Quest</span>
+            <div class="card-actions-area">
+              <a href="https://sites.google.com/view/matchkata" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
+                <span>EXECUTE</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-saas" onclick="copyUrl('https://sites.google.com/view/matchkata')">Salin Link</button>
+              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/matchkata')">COPY_URL</button>
             </div>
           </div>
         </div>
@@ -1451,65 +1350,67 @@
     </main>
   </div>
 
-  <!-- PWA INSTALL MODAL (GAMIFIED QUEST STYLE) -->
-  <div class="modal-overlay" id="pwa-modal" onclick="if(event.target===this) closeInstallModal()">
-    <div class="modal-box">
+  <!-- PWA SCI-FI DEPLOYMENT MODAL -->
+  <div class="pwa-modal-overlay" id="pwa-modal" onclick="if(event.target===this) closeInstallModal()">
+    <div class="pwa-modal-box">
       <button class="modal-close-btn" onclick="closeInstallModal()">✕</button>
-      <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📱</div>
-      <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; color: #fff; margin-bottom: 0.5rem;">
-        Install AppHub OS ke HP
+      <div style="font-family: var(--font-cyber); font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.35rem;">
+        // LOCAL_NODE_INITIALIZATION
+      </div>
+      <h3 style="font-family: var(--font-cyber); font-size: 1.4rem; color: #fff; margin-bottom: 0.65rem;">
+        DEPLOY LOCAL CLIENT // PWA
       </h3>
-      <p style="font-size: 0.9rem; color: #94a3b8; line-height: 1.5; margin-bottom: 1rem;">
-        Pasang aplikasi ke layar utama HP Anda untuk akses instan satu ketukan tanpa membuka browser.
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
+        Inisialisasi pintasan Progressive Web App langsung ke layar utama perangkat genggam Anda tanpa gerbang unduhan eksternal.
       </p>
 
-      <div class="modal-step">
-        <div class="step-badge">1</div>
-        <div class="step-desc">
-          <strong>Android (Chrome):</strong> Klik tombol di bawah atau pilih menu titik tiga (⋮) ➔ <strong>"Tambahkan ke Layar Utama"</strong>.
+      <div class="modal-step-row">
+        <div class="step-hex-num">01</div>
+        <div style="font-size: 0.85rem; color: #cbd5e1;">
+          <strong>ANDROID (CHROME):</strong> Eksekusi tombol di bawah atau ketuk menu titik tiga (⋮) ➔ <strong>"Tambahkan ke Layar Utama"</strong>.
         </div>
       </div>
 
-      <div class="modal-step">
-        <div class="step-badge">2</div>
-        <div class="step-desc">
-          <strong>iPhone (Safari):</strong> Ketuk ikon <strong>Share</strong> (panah ke atas di bawah) ➔ gulir dan pilih <strong>"Add to Home Screen"</strong>.
+      <div class="modal-step-row">
+        <div class="step-hex-num">02</div>
+        <div style="font-size: 0.85rem; color: #cbd5e1;">
+          <strong>IOS (SAFARI):</strong> Buka bilah navigasi <strong>Share</strong> ➔ pilih protokol <strong>"Add to Home Screen"</strong>.
         </div>
       </div>
 
-      <button class="btn-install-primary" id="modal-install-btn" onclick="triggerPWAInstall()">
-        Pasang Pintasan Sekarang
+      <button class="modal-btn-execute" id="modal-install-btn" onclick="triggerPWAInstall()">
+        INITIALIZE DEPLOYMENT NOW
       </button>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast-saas">
-    <span style="font-size: 1.1rem; color: #34d399;">✓</span>
-    <span id="toast-msg">Tautan berhasil disalin!</span>
+  <!-- Futuristic Toast Notification -->
+  <div id="toast" class="toast-hud">
+    <span style="color: var(--neon-cyan); font-weight: bold;">[OK]</span>
+    <span id="toast-msg">TELEMETRY_LINK_COPIED</span>
   </div>
 
   <!-- Footer -->
   <footer>
     <div class="container">
-      <div class="footer-pill">GAMIFICATION UI • MODERN SAAS EDITION</div>
-      <p style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 0.35rem;">
-        AppHub OS — Suite Aplikasi Pembelajaran & Edukasi Terpadu.
+      <div class="footer-pill-tech">SYSTEM ARCHITECTURE // FUTURISTIC HUD MATRIX</div>
+      <p style="font-family: var(--font-cyber); font-size: 0.95rem; color: #fff; margin-bottom: 0.4rem;">
+        CYBER-HUB // AUTONOMOUS TECH ECOSYSTEM
       </p>
-      <p style="font-size: 0.85rem; color: #64748b;">
-        Didukung oleh GSAP ScrollTrigger, Motion One, Lenis Smooth Scroll & Progressive Web App.
+      <p style="font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--text-dim);">
+        GSAP_SCROLLTRIGGER • MOTION_ONE • LENIS_ENGINE • PWA_ACTIVE
       </p>
     </div>
   </footer>
 
   <script>
     // ==========================================
-    // 1. WEB AUDIO SYNTHESIZER (RETRO CHIME)
+    // 1. WEB AUDIO CYBER SYNTHESIZER
     // ==========================================
     let audioEnabled = true;
     let audioCtx = null;
 
-    function playQuestChime() {
+    function playCyberWarp() {
       if (!audioEnabled) return;
       try {
         if (!audioCtx) {
@@ -1523,119 +1424,36 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
 
-        osc.type = 'triangle';
-        // Play nice ascending chord: C5 -> E5 -> G5
-        osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.setValueAtTime(659.25, now + 0.08);
-        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        // High-tech sci-fi blip / warp tone
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(600, now + 0.25);
 
-        gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
 
         osc.start(now);
-        osc.stop(now + 0.42);
-      } catch(e) {
-        // Audio fallback
-      }
+        osc.stop(now + 0.28);
+      } catch(e) {}
     }
 
     function toggleAudio() {
       audioEnabled = !audioEnabled;
       const btn = document.getElementById('btn-sound');
       btn.textContent = audioEnabled ? '🔊' : '🔇';
-      showToast(audioEnabled ? 'Sound FX Diaktifkan' : 'Sound FX Dimatikan');
+      showToast(audioEnabled ? 'AUDIO_FEEDBACK: ACTIVE' : 'AUDIO_FEEDBACK: MUTED');
     }
 
     // ==========================================
-    // 2. GAMIFICATION LOGIC (XP & QUEST TRACKER)
-    // ==========================================
-    const TOTAL_APPS = 11;
-    const XP_PER_APP = 50;
-
-    let unlockedApps = JSON.parse(localStorage.getItem('apphub_unlocked') || '[]');
-
-    function updateGamificationUI() {
-      const count = unlockedApps.length;
-      const totalXP = count * XP_PER_APP;
-      const maxXP = TOTAL_APPS * XP_PER_APP;
-      const percent = Math.round((count / TOTAL_APPS) * 100);
-
-      // Rank Title
-      let rank = 'LVL 1 NOVICE';
-      if (count >= 11) rank = 'LVL 4 MASTER';
-      else if (count >= 7) rank = 'LVL 3 SCHOLAR';
-      else if (count >= 3) rank = 'LVL 2 EXPLORER';
-
-      // Update HUD elements
-      const levelText = document.getElementById('hud-level-text');
-      const xpFill = document.getElementById('hud-xp-fill');
-      const xpText = document.getElementById('hud-xp-text');
-      const trackerFill = document.getElementById('quest-tracker-fill');
-      const trophyStatus = document.getElementById('trophy-status');
-      const questStatusText = document.getElementById('quest-status-text');
-
-      if (levelText) levelText.textContent = rank;
-      if (xpFill) xpFill.style.width = (totalXP / maxXP * 100) + '%';
-      if (xpText) xpText.textContent = `${totalXP} / ${maxXP} XP`;
-      if (trackerFill) trackerFill.style.width = percent + '%';
-      if (trophyStatus) trophyStatus.textContent = `${count} / ${TOTAL_APPS} UNLOCKED`;
-
-      if (questStatusText) {
-        if (count === TOTAL_APPS) {
-          questStatusText.textContent = "🎉 Luar biasa! Semua 11 quest telah terselesaikan. Anda telah meraih gelar Master Explorer!";
-        } else {
-          questStatusText.textContent = `Progres: ${count} dari ${TOTAL_APPS} aplikasi telah dibuka (${percent}% selesai). Buka ${TOTAL_APPS - count} aplikasi lagi untuk max level!`;
-        }
-      }
-
-      // Mark card indicators
-      unlockedApps.forEach(id => {
-        const indicator = document.getElementById(`status-${id}`);
-        if (indicator) indicator.classList.add('visited');
-        const card = document.querySelector(`[data-app-id="${id}"]`);
-        if (card) {
-          const btn = card.querySelector('.btn-launch-quest');
-          if (btn) {
-            btn.classList.add('completed');
-            btn.innerHTML = '<span>Lanjutkan</span> <span>➔</span>';
-          }
-        }
-      });
-    }
-
-    function trackLaunch(appId, appName, event) {
-      playQuestChime();
-
-      if (!unlockedApps.includes(appId)) {
-        unlockedApps.push(appId);
-        localStorage.setItem('apphub_unlocked', JSON.stringify(unlockedApps));
-        updateGamificationUI();
-
-        // Spawn floating XP text near click
-        spawnXpFloat(event.clientX, event.clientY, '+50 XP!');
-        showToast(`+50 XP didapatkan! Misi "${appName}" dimulai.`);
-      }
-    }
-
-    function spawnXpFloat(x, y, text) {
-      const el = document.createElement('div');
-      el.className = 'xp-float';
-      el.textContent = text;
-      el.style.left = (x || window.innerWidth / 2) + 'px';
-      el.style.top = (y || window.innerHeight / 2) + 'px';
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1100);
-    }
-
-    // ==========================================
-    // 3. PWA INSTALL LOGIC
+    // 2. PWA SERVICE WORKER & INSTALL LOGIC
     // ==========================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(e => console.log('SW:', e));
+        navigator.serviceWorker.register('./sw.js').catch(e => console.log('SW Note:', e));
       });
     }
 
@@ -1658,29 +1476,29 @@
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then((choiceResult) => {
           if (choiceResult.outcome === 'accepted') {
-            showToast('Aplikasi berhasil dipasang!');
+            showToast('NODE_DEPLOYED_SUCCESSFULLY');
             closeInstallModal();
           }
           deferredPrompt = null;
         });
       } else {
-        alert("Ikuti petunjuk di atas: Buka menu Share browser Anda lalu pilih 'Tambah ke Layar Utama' (Add to Home Screen).");
+        alert("Panduan: Buka menu Share browser Anda lalu pilih 'Tambah ke Layar Utama' (Add to Home Screen).");
       }
     }
 
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
       const btn = document.getElementById('install-btn');
-      if (btn) btn.innerHTML = '<span>✓ Terpasang</span>';
+      if (btn) btn.innerHTML = '<span>NODE_INSTALLED</span>';
     }
 
     // ==========================================
-    // 4. COPY URL HELPER
+    // 3. COPY URL HELPER
     // ==========================================
     function copyUrl(url) {
       navigator.clipboard.writeText(url).then(() => {
-        showToast("Tautan disalin: " + url);
+        showToast("COPIED // " + url);
       }).catch(() => {
-        showToast("Tautan disalin ke clipboard");
+        showToast("LINK_COPIED_TO_CLIPBOARD");
       });
     }
 
@@ -1693,7 +1511,7 @@
     }
 
     // ==========================================
-    // 5. LENIS SMOOTH SCROLL INITIALIZATION
+    // 4. LENIS SMOOTH SCROLL INITIALIZATION
     // ==========================================
     let lenisInstance = null;
     if (typeof Lenis !== 'undefined') {
@@ -1712,7 +1530,7 @@
     }
 
     // ==========================================
-    // 6. GSAP + SCROLLTRIGGER: TITLE WORD REVEAL
+    // 5. GSAP + SCROLLTRIGGER: TITLE WORD REVEAL
     // ==========================================
     function initGsapWordReveal() {
       const titleElements = document.querySelectorAll('.word-reveal-title');
@@ -1777,10 +1595,10 @@
     }
 
     // ==========================================
-    // 7. MOTION (MOTION ONE): CARD ENTRY & HOVER
+    // 6. MOTION (MOTION ONE): CARD ENTRY & HOVER
     // ==========================================
     function initMotionCards() {
-      const cards = document.querySelectorAll('.game-card');
+      const cards = document.querySelectorAll('.holo-card');
 
       if (window.Motion && window.Motion.animate) {
         const { animate, inView } = window.Motion;
@@ -1797,7 +1615,7 @@
             );
           }, { margin: "0px 0px -40px 0px" });
 
-          // Smooth SaaS Hover
+          // Futuristic Cyber Hover Lift
           card.addEventListener('mouseenter', () => {
             animate(
               card,
@@ -1823,11 +1641,11 @@
     }
 
     // ==========================================
-    // 8. FILTER & SEARCH LOGIC
+    // 7. FILTER & SEARCH LOGIC
     // ==========================================
     const searchInput = document.getElementById('search-input');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const sections = document.querySelectorAll('.category-section');
+    const filterBtns = document.querySelectorAll('.filter-tab-btn');
+    const sections = document.querySelectorAll('.sector-block');
     const emptyState = document.getElementById('empty-state');
 
     let currentCategory = 'all';
@@ -1838,7 +1656,7 @@
 
       sections.forEach(section => {
         const sectionCat = section.getAttribute('data-category');
-        const sectionCards = section.querySelectorAll('.game-card');
+        const sectionCards = section.querySelectorAll('.holo-card');
         let sectionVisibleCards = 0;
 
         const matchesCategory = (currentCategory === 'all' || currentCategory === sectionCat);
@@ -1890,17 +1708,15 @@
       });
     });
 
-    // Run inits once DOM is loaded
+    // Inits
     document.addEventListener('DOMContentLoaded', () => {
       initGsapWordReveal();
       initMotionCards();
-      updateGamificationUI();
     });
 
     if (document.readyState === 'interactive' || document.readyState === 'complete') {
       initGsapWordReveal();
       initMotionCards();
-      updateGamificationUI();
     }
   </script>
 </body>

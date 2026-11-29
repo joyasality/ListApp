@@ -1,13 +1,13 @@
 {
-  "name": "AppHub OS — Suite Aplikasi Edukasi",
-  "short_name": "AppHub",
-  "description": "Koleksi aplikasi web pembelajaran, simulasi, ujian, dan game edukasi terpadu.",
+  "name": "CYBER-HUB // Futuristic Tech Suite",
+  "short_name": "CyberHub",
+  "description": "Futuristic Sci-Fi HUD Interface for 11 Learning, Simulation, and Exam Modules.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07090e",
-  "theme_color": "#07090e",
+  "background_color": "#030712",
+  "theme_color": "#030712",
   "categories": ["education", "utilities", "productivity", "games"],
   "icons": [
     {
