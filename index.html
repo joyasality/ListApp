@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBER-HUB // Futuristic Tech & Learning Interface</title>
+  <title>AppHub — Playful Neumorphic Suite</title>
   
   <!-- PWA & Mobile Web Meta -->
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#030712" />
+  <meta name="theme-color" content="#eef2f7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CyberHub" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AppHub" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
 
-  <!-- Google Fonts: Orbitron & Plus Jakarta Sans -->
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* Lenis Smooth Scroll */
@@ -27,32 +27,35 @@
     .lenis.lenis-stopped { overflow: hidden; }
 
     /* ============================================================
-       FUTURISTIC / SCI-FI HUD DESIGN SYSTEM
+       NEUMORPHISM PLAYFUL DESIGN SYSTEM
        ============================================================ */
     :root {
-      --void-black: #030712;
-      --cyber-panel: #070e1d;
-      --cyber-card: #0b1528;
-      --cyber-card-hover: #101f38;
+      --bg: #eef2f7;
+      --neu-dark: #d1d9e6;
+      --neu-light: #ffffff;
       
-      --neon-cyan: #00f5ff;
-      --neon-cyan-glow: rgba(0, 245, 255, 0.35);
-      --neon-blue: #3b82f6;
-      --neon-purple: #a855f7;
-      --neon-pink: #ec4899;
-      --neon-emerald: #10b981;
-      --neon-amber: #f59e0b;
+      --neu-flat: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
+      --neu-flat-sm: 5px 5px 10px var(--neu-dark), -5px -5px 10px var(--neu-light);
+      --neu-pressed: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+      --neu-hover: 12px 12px 24px var(--neu-dark), -12px -12px 24px var(--neu-light);
 
-      --hud-border: rgba(0, 245, 255, 0.22);
-      --hud-border-dim: rgba(255, 255, 255, 0.08);
-      --text-glow: 0 0 12px rgba(0, 245, 255, 0.6);
-      
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #475569;
+      /* Playful Candy Accents */
+      --candy-blue: #3b82f6;
+      --candy-pink: #ec4899;
+      --candy-purple: #8b5cf6;
+      --candy-yellow: #f59e0b;
+      --candy-mint: #10b981;
+      --candy-coral: #f97316;
 
-      --font-cyber: 'Orbitron', monospace, sans-serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --radius-card: 26px;
+      --radius-pill: 9999px;
+      --radius-btn: 18px;
     }
 
     * {
@@ -63,33 +66,18 @@
 
     body {
       font-family: var(--font-body);
-      background-color: var(--void-black);
+      background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      /* Futuristic perspective grid & laser ambient glows */
+      /* Soft playful organic ambient glows */
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(0, 245, 255, 0.18) 0%, transparent 55%),
-        radial-gradient(circle at 90% 40%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
-        linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-      position: relative;
-    }
-
-    /* Subtle CRT Scanline overlay */
-    body::before {
-      content: " ";
-      position: fixed;
-      top: 0; left: 0; bottom: 0; right: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
-      background-size: 100% 4px;
-      z-index: 999;
-      pointer-events: none;
-      opacity: 0.6;
+        radial-gradient(circle at 10% 20%, rgba(236, 72, 153, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(59, 130, 246, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
     }
 
     .container {
@@ -98,194 +86,163 @@
       padding: 0 1.5rem;
       width: 100%;
       position: relative;
-      z-index: 2;
     }
 
-    /* TOP SCI-FI TELEMETRY HUD BAR */
-    .telemetry-nav {
+    /* TOP SOFT BAR */
+    .top-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(3, 7, 18, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--hud-border);
-      padding: 0.75rem 0;
+      background: rgba(238, 242, 247, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
     }
 
-    .telemetry-inner {
+    .top-nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
-    .hud-brand {
+    .neu-brand {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       text-decoration: none;
-      color: #fff;
+      color: var(--text-main);
     }
 
-    .hud-hex-icon {
-      width: 36px;
-      height: 36px;
-      background: rgba(0, 245, 255, 0.1);
-      border: 1px solid var(--neon-cyan);
-      box-shadow: 0 0 12px var(--neon-cyan-glow);
-      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    .neu-logo-bubble {
+      width: 42px;
+      height: 42px;
+      background: var(--bg);
+      border-radius: 14px;
+      box-shadow: var(--neu-flat-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1.35rem;
+      transition: transform 0.2s ease;
     }
 
-    .hud-title-wrap {
-      display: flex;
-      flex-direction: column;
+    .neu-brand:hover .neu-logo-bubble {
+      transform: scale(1.08) rotate(5deg);
     }
 
-    .hud-title {
-      font-family: var(--font-cyber);
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 0.1em;
-      color: #fff;
-      text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+    .neu-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #1e293b;
     }
 
-    .hud-status-tag {
-      font-family: ui-monospace, monospace;
-      font-size: 0.65rem;
-      color: var(--neon-cyan);
-      letter-spacing: 0.15em;
-    }
-
-    /* System Stats Monitor */
-    .system-monitor-pill {
+    .neu-nav-actions {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      background: rgba(11, 21, 40, 0.65);
-      border: 1px solid var(--hud-border-dim);
-      padding: 0.4rem 1.1rem;
-      border-radius: 4px;
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      gap: 0.85rem;
     }
 
-    .monitor-stat {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: ui-monospace, monospace;
-      font-size: 0.78rem;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
+    .neu-circle-btn {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: var(--neon-emerald);
-      box-shadow: 0 0 8px var(--neon-emerald);
-      animation: neonPulse 1.8s infinite;
-    }
-
-    @keyframes neonPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.2); }
-    }
-
-    .hud-right-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .btn-audio-toggle {
-      background: rgba(0, 245, 255, 0.08);
-      border: 1px solid var(--hud-border);
-      color: var(--neon-cyan);
-      width: 38px;
-      height: 38px;
-      border-radius: 4px;
+      background: var(--bg);
+      border: none;
+      box-shadow: var(--neu-flat-sm);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
-      transition: all 0.2s;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .btn-audio-toggle:hover {
-      background: rgba(0, 245, 255, 0.2);
-      box-shadow: 0 0 10px var(--neon-cyan-glow);
+    .neu-circle-btn:active {
+      box-shadow: var(--neu-pressed);
+      transform: scale(0.95);
     }
 
-    .btn-deploy-hud {
-      background: rgba(0, 245, 255, 0.12);
-      border: 1px solid var(--neon-cyan);
-      color: #fff;
-      padding: 0.5rem 1.15rem;
-      font-family: var(--font-cyber);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .neu-install-btn {
+      background: var(--bg);
+      border: none;
+      box-shadow: var(--neu-flat-sm);
+      padding: 0.55rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--candy-purple);
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      box-shadow: 0 0 15px rgba(0, 245, 255, 0.25);
-      clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .btn-deploy-hud:hover {
-      background: var(--neon-cyan);
-      color: #000;
-      box-shadow: 0 0 25px var(--neon-cyan);
-      transform: translateY(-1px);
+    .neu-install-btn:hover {
+      box-shadow: var(--neu-hover);
+      transform: translateY(-2px);
+    }
+
+    .neu-install-btn:active {
+      box-shadow: var(--neu-pressed);
+      transform: translateY(1px);
     }
 
     /* HEADER */
     header {
-      padding: 4.5rem 0 3rem;
+      padding: 4rem 0 2.5rem;
       text-align: center;
     }
 
-    .protocol-tag {
+    .playful-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      background: rgba(0, 245, 255, 0.08);
-      border: 1px solid var(--hud-border);
-      color: var(--neon-cyan);
-      padding: 0.4rem 1.25rem;
-      font-family: var(--font-cyber);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
+      gap: 0.5rem;
+      background: var(--bg);
+      box-shadow: var(--neu-flat-sm);
+      padding: 0.45rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--candy-pink);
       margin-bottom: 1.5rem;
-      box-shadow: 0 0 15px rgba(0, 245, 255, 0.15);
+    }
+
+    .pill-bounce-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--candy-pink);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--candy-pink);
+      animation: softBounce 1.5s infinite;
+    }
+
+    @keyframes softBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
     h1 {
-      font-family: var(--font-cyber);
-      font-size: clamp(2.2rem, 5.2vw, 3.8rem);
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      color: #fff;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5.5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #1e293b;
+      line-height: 1.18;
       margin-bottom: 1.25rem;
-      text-transform: uppercase;
     }
 
-    .holo-glow-text {
-      background: linear-gradient(135deg, #00f5ff 0%, #38bdf8 50%, #c084fc 100%);
+    .candy-gradient-text {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.4));
     }
 
     /* GSAP Word Reveal Mask */
@@ -304,383 +261,347 @@
     }
 
     .subtitle {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--text-muted);
-      max-width: 680px;
+      max-width: 660px;
       margin: 0 auto 3rem;
       font-weight: 500;
       line-height: 1.6;
     }
 
-    /* Futuristic HUD Telemetry Grid Cards */
-    .hud-metrics-row {
+    /* PLAYFUL METRICS ROW */
+    .neu-stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
+      gap: 1.5rem;
       margin-bottom: 3.5rem;
     }
 
-    .metric-terminal-box {
-      background: var(--cyber-panel);
-      border: 1px solid var(--hud-border-dim);
-      padding: 1.25rem 1.5rem;
-      position: relative;
+    .neu-stat-card {
+      background: var(--bg);
+      border-radius: 22px;
+      box-shadow: var(--neu-flat);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
       text-align: left;
-      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease;
     }
 
-    .metric-terminal-box::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, var(--neon-cyan), transparent);
+    .neu-stat-card:hover {
+      transform: translateY(-4px);
     }
 
-    .metric-terminal-box:hover {
-      border-color: var(--hud-border);
-      box-shadow: 0 0 20px rgba(0, 245, 255, 0.15);
+    .neu-stat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: var(--bg);
+      box-shadow: var(--neu-pressed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
     }
 
-    .metric-code-lbl {
-      font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      letter-spacing: 0.1em;
-      margin-bottom: 0.25rem;
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #1e293b;
     }
 
-    .metric-main-val {
-      font-family: var(--font-cyber);
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
-    }
-
-    .metric-desc {
-      font-size: 0.85rem;
+    .stat-label {
+      font-size: 0.88rem;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
-    /* CONTROLS TERMINAL (SEARCH & FILTER) */
-    .controls-terminal {
-      background: var(--cyber-panel);
-      border: 1px solid var(--hud-border-dim);
-      border-radius: 4px;
-      padding: 1.35rem;
+    /* SEARCH & FILTER DOCK */
+    .neu-controls-box {
+      background: var(--bg);
+      border-radius: 28px;
+      box-shadow: var(--neu-flat);
+      padding: 1.6rem;
       margin-bottom: 4rem;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-      position: relative;
+      gap: 1.35rem;
     }
 
-    .controls-terminal::after {
-      content: '// COMMAND_PALETTE // SEARCH_FILTER_MATRIX';
-      position: absolute;
-      top: -10px;
-      right: 20px;
-      font-family: ui-monospace, monospace;
-      font-size: 0.65rem;
-      color: var(--neon-cyan);
-      background: var(--void-black);
-      padding: 0 0.5rem;
-      border: 1px solid var(--hud-border);
-    }
-
-    .search-input-wrap {
+    .neu-search-wrapper {
       position: relative;
       width: 100%;
     }
 
-    .search-input {
+    .neu-search-input {
       width: 100%;
-      padding: 0.9rem 1.25rem 0.9rem 3.2rem;
-      font-family: ui-monospace, monospace;
-      font-size: 0.92rem;
-      border: 1px solid var(--hud-border-dim);
-      border-radius: 4px;
-      background: rgba(3, 7, 18, 0.85);
-      color: #fff;
+      padding: 1rem 1.25rem 1rem 3.4rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--text-main);
+      box-shadow: var(--neu-pressed);
       outline: none;
       transition: all 0.2s ease;
     }
 
-    .search-input:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 15px var(--neon-cyan-glow);
+    .neu-search-input::placeholder {
+      color: #94a3b8;
     }
 
-    .search-prefix-txt {
+    .neu-search-icon {
       position: absolute;
-      left: 1.1rem;
+      left: 1.35rem;
       top: 50%;
       transform: translateY(-50%);
-      font-family: ui-monospace, monospace;
-      font-size: 0.85rem;
-      color: var(--neon-cyan);
-      font-weight: 700;
+      font-size: 1.2rem;
       pointer-events: none;
     }
 
-    .filter-hud-tabs {
+    .neu-filter-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.75rem;
     }
 
-    .filter-tab-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--hud-border-dim);
-      padding: 0.45rem 1.15rem;
-      font-family: var(--font-cyber);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .neu-filter-btn {
+      background: var(--bg);
+      border: none;
+      box-shadow: var(--neu-flat-sm);
+      padding: 0.6rem 1.3rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
       color: var(--text-muted);
-      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .filter-tab-btn:hover {
-      border-color: var(--neon-cyan);
-      color: #fff;
-      box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+    .neu-filter-btn:hover {
+      color: var(--candy-purple);
+      transform: translateY(-2px);
     }
 
-    .filter-tab-btn.active {
-      background: rgba(0, 245, 255, 0.15);
-      border-color: var(--neon-cyan);
-      color: #fff;
-      box-shadow: 0 0 15px var(--neon-cyan-glow);
+    .neu-filter-btn.active {
+      box-shadow: var(--neu-pressed);
+      color: var(--candy-pink);
+      transform: translateY(1px);
     }
 
-    .tab-counter {
-      font-family: ui-monospace, monospace;
-      font-size: 0.7rem;
-      color: var(--neon-cyan);
+    .pill-count-bubble {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.05);
+      color: inherit;
     }
 
-    /* SECTORS */
-    .sector-block {
+    /* SECTIONS */
+    .category-section {
       margin-bottom: 4.5rem;
     }
 
-    .sector-block.hidden {
+    .category-section.hidden {
       display: none;
     }
 
-    .sector-banner {
+    .category-header-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.75rem;
+      margin-bottom: 2rem;
       padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--hud-border);
-      position: relative;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
-    .sector-banner::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 120px;
-      height: 2px;
-      background: var(--neon-cyan);
-      box-shadow: 0 0 10px var(--neon-cyan);
-    }
-
-    .sector-title {
-      font-family: var(--font-cyber);
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: 0.06em;
+    .category-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #1e293b;
       display: flex;
       align-items: center;
       gap: 0.75rem;
     }
 
-    .sector-tag {
-      font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
-      color: var(--neon-cyan);
-      border: 1px solid var(--hud-border);
-      background: rgba(0, 245, 255, 0.05);
-      padding: 0.25rem 0.65rem;
-      border-radius: 2px;
+    .cat-count-badge {
+      background: var(--bg);
+      box-shadow: var(--neu-flat-sm);
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--candy-purple);
     }
 
     /* CARDS GRID */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 1.6rem;
+      gap: 2rem;
     }
 
-    /* FUTURISTIC HOLO CARD */
-    .holo-card {
-      background: var(--cyber-card);
-      border: 1px solid var(--hud-border-dim);
-      padding: 1.6rem;
+    /* PLAYFUL NEUMORPHIC CARD */
+    .neu-card {
+      background: var(--bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--neu-flat);
+      padding: 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       text-decoration: none;
       color: inherit;
-      clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       will-change: transform, opacity;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
-    /* Sci-Fi Corner Brackets */
-    .holo-card::before {
-      content: '┌';
-      position: absolute;
-      top: 5px; left: 8px;
-      font-family: monospace;
-      font-size: 12px;
-      color: var(--neon-cyan);
-      opacity: 0.4;
-      pointer-events: none;
+    .neu-card:hover {
+      box-shadow: var(--neu-hover);
+      transform: translateY(-8px) scale(1.02);
     }
 
-    .holo-card:hover {
-      background: var(--cyber-card-hover);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(0, 245, 255, 0.25);
+    .neu-card:active {
+      box-shadow: var(--neu-pressed);
+      transform: translateY(2px) scale(0.98);
     }
 
-    .card-telemetry-header {
+    .card-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
     }
 
-    .card-id-badge {
-      font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      background: rgba(0, 245, 255, 0.08);
-      border: 1px solid var(--hud-border);
-      padding: 0.2rem 0.55rem;
-    }
-
-    .card-host-tag {
-      font-family: var(--font-cyber);
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 0.2rem 0.55rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--hud-border-dim);
-      color: #cbd5e1;
-    }
-
-    .card-content-area {
-      margin-bottom: 1.5rem;
-    }
-
-    .card-title-row {
+    .card-icon-squish {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: var(--bg);
+      box-shadow: var(--neu-pressed);
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      margin-bottom: 0.45rem;
+      justify-content: center;
+      font-size: 1.75rem;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .neu-card:hover .card-icon-squish {
+      transform: scale(1.15) rotate(-6deg);
+    }
+
+    .card-candy-tag {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--neu-flat-sm);
+    }
+
+    .tag-blue { color: var(--candy-blue); }
+    .tag-purple { color: var(--candy-purple); }
+    .tag-pink { color: var(--candy-pink); }
+    .tag-mint { color: var(--candy-mint); }
+    .tag-yellow { color: var(--candy-yellow); }
+
+    .card-body-content {
+      margin-bottom: 1.6rem;
     }
 
     .card-title-text {
-      font-family: var(--font-cyber);
-      font-size: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
       font-weight: 700;
-      color: #fff;
-      letter-spacing: 0.03em;
-    }
-
-    .card-status-blip {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--neon-cyan);
-      box-shadow: 0 0 6px var(--neon-cyan);
+      color: #1e293b;
+      margin-bottom: 0.45rem;
+      line-height: 1.25;
     }
 
     .card-desc {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
       line-height: 1.55;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      font-weight: 500;
     }
 
-    .url-chip-terminal {
+    .neu-url-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       font-family: ui-monospace, monospace;
-      font-size: 0.78rem;
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid var(--hud-border-dim);
-      color: #7dd3fc;
-      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      color: #64748b;
+      background: var(--bg);
+      box-shadow: var(--neu-pressed);
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .card-actions-area {
-      border-top: 1px solid var(--hud-border-dim);
-      padding-top: 1.15rem;
+    .card-footer-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed #cbd5e1;
     }
 
-    .btn-warp-launch {
-      background: rgba(0, 245, 255, 0.12);
-      border: 1px solid var(--neon-cyan);
+    .neu-launch-btn {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
       color: #fff;
-      padding: 0.55rem 1.15rem;
-      font-family: var(--font-cyber);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-      box-shadow: 0 0 15px rgba(0, 245, 255, 0.25);
+      box-shadow: 4px 4px 12px rgba(139, 92, 246, 0.35);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .btn-warp-launch:hover {
-      background: var(--neon-cyan);
-      color: #000;
-      box-shadow: 0 0 25px var(--neon-cyan);
-      transform: translateY(-2px);
+    .neu-launch-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 6px 6px 18px rgba(139, 92, 246, 0.5);
     }
 
-    .btn-copy-terminal {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--hud-border-dim);
+    .neu-launch-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .neu-copy-btn {
+      background: var(--bg);
+      border: none;
+      box-shadow: var(--neu-flat-sm);
       color: var(--text-muted);
-      padding: 0.55rem 0.85rem;
-      font-family: ui-monospace, monospace;
-      font-size: 0.75rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -688,17 +609,23 @@
       transition: all 0.2s ease;
     }
 
-    .btn-copy-terminal:hover {
-      border-color: var(--neon-cyan);
-      color: #fff;
+    .neu-copy-btn:hover {
+      color: var(--candy-purple);
+      transform: translateY(-2px);
     }
 
-    /* PWA SCI-FI DEPLOYMENT MODAL */
-    .pwa-modal-overlay {
+    .neu-copy-btn:active {
+      box-shadow: var(--neu-pressed);
+      transform: translateY(1px);
+    }
+
+    /* PWA POPUP MODAL (PLAYFUL NEUMORPHIC) */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 17, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(45, 55, 72, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -709,108 +636,117 @@
       transition: opacity 0.25s ease;
     }
 
-    .pwa-modal-overlay.active {
+    .modal-overlay.active {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .pwa-modal-box {
-      background: var(--cyber-panel);
-      border: 1px solid var(--neon-cyan);
-      box-shadow: 0 0 40px rgba(0, 245, 255, 0.3);
+    .modal-box {
+      background: var(--bg);
+      box-shadow: var(--neu-hover);
+      border-radius: 32px;
       max-width: 480px;
       width: 100%;
       padding: 2.2rem;
       position: relative;
-      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-      transform: translateY(20px) scale(0.96);
-      transition: transform 0.25s ease;
+      transform: translateY(20px) scale(0.94);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .pwa-modal-overlay.active .pwa-modal-box {
+    .modal-overlay.active .modal-box {
       transform: translateY(0) scale(1);
     }
 
     .modal-close-btn {
       position: absolute;
-      top: 1.25rem;
-      right: 1.25rem;
-      background: transparent;
-      border: 1px solid var(--hud-border);
-      color: var(--neon-cyan);
-      width: 32px;
-      height: 32px;
-      font-family: var(--font-cyber);
+      top: 1.35rem;
+      right: 1.35rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: none;
+      box-shadow: var(--neu-flat-sm);
       font-size: 1rem;
+      font-weight: bold;
+      color: var(--text-muted);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .modal-step-row {
+    .modal-step-card {
       display: flex;
       align-items: flex-start;
       gap: 0.85rem;
-      background: rgba(0, 245, 255, 0.04);
-      border: 1px solid var(--hud-border-dim);
-      padding: 0.85rem 1rem;
+      background: var(--bg);
+      box-shadow: var(--neu-pressed);
+      padding: 0.9rem 1.1rem;
+      border-radius: 18px;
       margin-top: 0.85rem;
     }
 
-    .step-hex-num {
-      font-family: var(--font-cyber);
-      font-size: 0.75rem;
-      color: var(--neon-cyan);
-      border: 1px solid var(--hud-border);
-      padding: 0.2rem 0.5rem;
-      background: rgba(0, 245, 255, 0.1);
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .modal-btn-execute {
+    .modal-btn-install-now {
       width: 100%;
-      background: var(--neon-cyan);
-      color: #000;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
       border: none;
-      padding: 0.85rem;
-      font-family: var(--font-cyber);
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      padding: 0.95rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
       cursor: pointer;
-      margin-top: 1.35rem;
-      box-shadow: 0 0 20px var(--neon-cyan-glow);
-      transition: all 0.2s ease;
+      margin-top: 1.5rem;
+      box-shadow: 4px 4px 15px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .modal-btn-execute:hover {
-      box-shadow: 0 0 35px var(--neon-cyan);
-      transform: translateY(-2px);
+    .modal-btn-install-now:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 6px 6px 20px rgba(16, 185, 129, 0.5);
     }
 
     /* TOAST */
-    .toast-hud {
+    .toast-neu {
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      background: var(--cyber-panel);
-      border: 1px solid var(--neon-cyan);
-      color: #fff;
-      padding: 0.85rem 1.4rem;
-      font-family: ui-monospace, monospace;
-      font-size: 0.85rem;
-      box-shadow: 0 0 25px var(--neon-cyan-glow);
+      background: var(--bg);
+      box-shadow: var(--neu-flat);
+      color: var(--text-main);
+      padding: 0.95rem 1.6rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 0.75rem;
       opacity: 0;
       transform: translateY(16px);
       pointer-events: none;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 2000;
     }
 
-    .toast-hud.show {
+    .toast-neu.show {
       opacity: 1;
       transform: translateY(0);
     }
@@ -819,8 +755,9 @@
     .empty-state {
       text-align: center;
       padding: 4rem 1.5rem;
-      background: var(--cyber-panel);
-      border: 1px dashed var(--hud-border);
+      background: var(--bg);
+      border-radius: 28px;
+      box-shadow: var(--neu-flat);
       margin-bottom: 4rem;
       display: none;
     }
@@ -831,37 +768,35 @@
 
     /* FOOTER */
     footer {
-      border-top: 1px solid var(--hud-border-dim);
-      background: rgba(3, 7, 18, 0.95);
+      background: var(--bg);
       padding: 3.5rem 0;
       margin-top: auto;
       text-align: center;
+      border-top: 1px solid rgba(209, 217, 230, 0.5);
     }
 
-    .footer-pill-tech {
+    .footer-bubble-pill {
       display: inline-block;
-      font-family: var(--font-cyber);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      color: var(--neon-cyan);
-      border: 1px solid var(--hud-border);
-      background: rgba(0, 245, 255, 0.06);
-      padding: 0.3rem 0.9rem;
+      background: var(--bg);
+      box-shadow: var(--neu-flat-sm);
+      padding: 0.4rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--candy-purple);
       margin-bottom: 1rem;
     }
 
     /* Responsive */
     @media (max-width: 768px) {
-      .system-monitor-pill {
-        display: none;
-      }
       .cards-grid {
         grid-template-columns: 1fr;
       }
-      .controls-terminal {
-        padding: 1rem;
+      .neu-controls-box {
+        padding: 1.25rem;
       }
-      .filter-hud-tabs {
+      .neu-filter-tabs {
         overflow-x: auto;
         padding-bottom: 0.25rem;
       }
@@ -883,35 +818,20 @@
 </head>
 <body>
 
-  <!-- Top Futuristic Telemetry HUD Bar -->
-  <nav class="telemetry-nav">
-    <div class="container telemetry-inner">
-      <a href="#" class="hud-brand">
-        <div class="hud-hex-icon">✦</div>
-        <div class="hud-title-wrap">
-          <span class="hud-title">CYBER-HUB</span>
-          <span class="hud-status-tag">STATUS // PROTOCOL_ONLINE</span>
-        </div>
+  <!-- Top Playful Neumorphic Navigation Bar -->
+  <nav class="top-nav">
+    <div class="container top-nav-inner">
+      <a href="#" class="neu-brand">
+        <div class="neu-logo-bubble">🎈</div>
+        <span class="neu-brand-text">AppHub</span>
       </a>
 
-      <!-- Telemetry Stats Monitor -->
-      <div class="system-monitor-pill">
-        <div class="monitor-stat">
-          <span class="pulse-dot"></span>
-          <span>SYS_LATENCY: <strong style="color:var(--neon-emerald);">14MS</strong></span>
-        </div>
-        <div class="monitor-stat">
-          <span>NODES: <strong style="color:var(--neon-cyan);">11 ONLINE</strong></span>
-        </div>
-      </div>
-
-      <!-- Action Controls -->
-      <div class="hud-right-actions">
-        <button class="btn-audio-toggle" id="btn-sound" onclick="toggleAudio()" title="Toggle Cyber Audio FX">
+      <div class="neu-nav-actions">
+        <button class="neu-circle-btn" id="btn-sound" onclick="toggleAudio()" title="Sound Toggle">
           🔊
         </button>
-        <button class="btn-deploy-hud" id="install-btn" onclick="openInstallModal()">
-          <span>INITIALIZE PWA</span>
+        <button class="neu-install-btn" id="install-btn" onclick="openInstallModal()">
+          <span>📱 Pasang di HP</span>
         </button>
       </div>
     </div>
@@ -920,428 +840,402 @@
   <div class="container">
     <!-- Header -->
     <header>
-      <div class="protocol-tag">
-        <span>[ NEURAL_GRID // v2.6.4 ACTIVATED ]</span>
+      <div class="playful-pill">
+        <span class="pill-bounce-dot"></span>
+        <span>KOLEKSI 11 APLIKASI WEB EDUKASI</span>
       </div>
       <!-- GSAP Animated Title (Word by Word) -->
-      <h1 id="hero-title" class="word-reveal-title">Portal Ekosistem <span class="holo-glow-text">Teknologi & Edukasi</span></h1>
+      <h1 id="hero-title" class="word-reveal-title">Jelajahi Aplikasi <span class="candy-gradient-text">Seru & Edukatif</span></h1>
       <p class="subtitle">
-        Matriks antarmuka terpadu untuk 11 modul pembelajaran cerdas, simulasi jaringan, pengujian terenkripsi, dan game edukasi komputasional.
+        Kumpulan 11 portal materi pembelajaran, simulasi praktikum interaktif, ujian daring, dan game asah otak yang siap langsung kamu coba!
       </p>
 
-      <!-- HUD Telemetry Metrics Overview -->
-      <div class="hud-metrics-row">
-        <div class="metric-terminal-box">
-          <div class="metric-code-lbl">[SYS_MODULES]</div>
-          <div class="metric-main-val">11 NODES</div>
-          <div class="metric-desc">Aplikasi Siap Akses</div>
+      <!-- Playful Neumorphic Stats Overview -->
+      <div class="neu-stats-row">
+        <div class="neu-stat-card">
+          <div class="neu-stat-icon">🚀</div>
+          <div>
+            <div class="stat-number">11 Apps</div>
+            <div class="stat-label">Siap Dimainkan</div>
+          </div>
         </div>
-        <div class="metric-terminal-box">
-          <div class="metric-code-lbl">[SECTORS]</div>
-          <div class="metric-main-val">04 SECTORS</div>
-          <div class="metric-desc">Klaster Klasifikasi Terpetakan</div>
+        <div class="neu-stat-card">
+          <div class="neu-stat-icon">🎨</div>
+          <div>
+            <div class="stat-number">4 Kategori</div>
+            <div class="stat-label">Rapi Terkelompokkan</div>
+          </div>
         </div>
-        <div class="metric-terminal-box">
-          <div class="metric-code-lbl">[DEPLOY_TYPE]</div>
-          <div class="metric-main-val">PWA READY</div>
-          <div class="metric-desc">Pintasan Layar Utama HP Aktif</div>
+        <div class="neu-stat-card">
+          <div class="neu-stat-icon">📲</div>
+          <div>
+            <div class="stat-number">PWA Ready</div>
+            <div class="stat-label">Pasang ke Layar HP</div>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- Controls Terminal (Search & Filter) -->
-    <div class="controls-terminal">
-      <div class="search-input-wrap">
-        <span class="search-prefix-txt">>_</span>
+    <!-- Search & Filter Controls -->
+    <div class="neu-controls-box">
+      <div class="neu-search-wrapper">
+        <span class="neu-search-icon">🔍</span>
         <input 
           type="text" 
           id="search-input" 
-          class="search-input" 
-          placeholder="QUERY_NODE // cari nama aplikasi, domain (vercel, github, sites)..." 
+          class="neu-search-input" 
+          placeholder="Cari judul aplikasi, materi kuis, atau platform hosting..." 
         />
       </div>
 
-      <div class="filter-hud-tabs" id="filter-tabs">
-        <button class="filter-tab-btn active" data-filter="all">
-          <span>ALL_NODES</span> <span class="tab-counter">[11]</span>
+      <div class="neu-filter-tabs" id="filter-tabs">
+        <button class="neu-filter-btn active" data-filter="all">
+          <span>Semua Aplikasi</span> <span class="pill-count-bubble">11</span>
         </button>
-        <button class="filter-tab-btn" data-filter="learning">
-          <span>SEC_01: LEARNING</span> <span class="tab-counter">[02]</span>
+        <button class="neu-filter-btn" data-filter="learning">
+          <span>📚 Pembelajaran & Guru</span> <span class="pill-count-bubble">2</span>
         </button>
-        <button class="filter-tab-btn" data-filter="interactive">
-          <span>SEC_02: SIMULATION</span> <span class="tab-counter">[02]</span>
+        <button class="neu-filter-btn" data-filter="interactive">
+          <span>💻 Simulasi & Koding</span> <span class="pill-count-bubble">2</span>
         </button>
-        <button class="filter-tab-btn" data-filter="evaluasi">
-          <span>SEC_03: TELEMETRY</span> <span class="tab-counter">[03]</span>
+        <button class="neu-filter-btn" data-filter="evaluasi">
+          <span>📊 Evaluasi & Nilai</span> <span class="pill-count-bubble">3</span>
         </button>
-        <button class="filter-tab-btn" data-filter="games">
-          <span>SEC_04: CYBER_ARCADE</span> <span class="tab-counter">[04]</span>
+        <button class="neu-filter-btn" data-filter="games">
+          <span>🎮 Game Edukasi</span> <span class="pill-count-bubble">4</span>
         </button>
       </div>
     </div>
 
     <!-- Empty Search State -->
     <div class="empty-state" id="empty-state">
-      <div style="font-size: 3rem; margin-bottom: 0.5rem; color: var(--neon-cyan);">⚠</div>
-      <h3 style="font-family: var(--font-cyber); font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem;">TARGET_NODE_NOT_FOUND</h3>
-      <p style="font-family: ui-monospace, monospace; color: var(--text-muted); font-size: 0.9rem;">No matching frequency detected. Re-verify search query parameters.</p>
+      <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">🎈</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: #1e293b; margin-bottom: 0.5rem;">Aplikasi Tidak Ditemukan</h3>
+      <p style="color: var(--text-muted); font-weight: 500;">Yuk coba cari dengan kata kunci lain!</p>
     </div>
 
-    <!-- MAIN APP SECTORS -->
+    <!-- MAIN APP CATEGORIES -->
     <main id="app-sections">
 
       <!-- ==========================================
-           SECTOR 01: LEARNING & TEACHER CORE
+           KATEGORI 1: MANAJEMEN PEMBELAJARAN
            ========================================== -->
-      <section class="sector-block" data-category="learning">
-        <div class="sector-banner">
-          <h2 class="sector-title">
-            <span style="color: var(--neon-cyan);">✦</span>
-            <span class="word-reveal-title">SECTOR 01: ACADEMY_CORE & TEACHER_SUITE</span>
+      <section class="category-section" data-category="learning">
+        <div class="category-header-wrap">
+          <h2 class="category-title">
+            <span>📚</span>
+            <span class="word-reveal-title">Manajemen Pembelajaran & Portal Guru</span>
           </h2>
-          <span class="sector-tag">[02 ACTIVE NODES]</span>
+          <span class="cat-count-badge">2 Aplikasi</span>
         </div>
 
         <div class="cards-grid">
           <!-- 1. LMS -->
-          <div class="holo-card" data-title="lms enjoylab platform belajar e-learning online vercel" data-category="learning">
+          <div class="neu-card" data-title="lms enjoylab platform belajar e-learning online vercel" data-category="learning">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_01 // LMS</span>
-                <span class="card-host-tag">VERCEL_EDGE</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">🎓</div>
+                <span class="card-candy-tag tag-blue">Vercel App</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">LMS Enjoylab</h3>
-                </div>
-                <p class="card-desc">Sistem Manajemen Pembelajaran digital komprehensif untuk pengorganisasian modul silabus, tugas daring, dan evaluasi terpadu.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://enjoylab.vercel.app</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">LMS Enjoylab</h3>
+                <p class="card-desc">Sistem Manajemen Pembelajaran digital interaktif untuk materi kelas, penugasan praktis, dan diskusi siswa.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 enjoylab.vercel.app</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://enjoylab.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://enjoylab.vercel.app" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://enjoylab.vercel.app')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://enjoylab.vercel.app')">Salin URL</button>
             </div>
           </div>
 
           <!-- 2. Siap Guru -->
-          <div class="holo-card" data-title="siap guru spguru portal perangkat ajar guru rpp google sites" data-category="learning">
+          <div class="neu-card" data-title="siap guru spguru portal perangkat ajar guru rpp google sites" data-category="learning">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_02 // TEACHER</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">👨‍🏫</div>
+                <span class="card-candy-tag tag-blue">Google Sites</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">Siap Guru</h3>
-                </div>
-                <p class="card-desc">Portal kendali perangkat ajar pedagogik pendidik, administrasi modul ajar, dan kalender operasional pengajaran.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/spguru</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">Siap Guru</h3>
+                <p class="card-desc">Pusat dokumentasi kurikulum pengajaran, modul pedagogik, administrasi guru, dan panduan belajar terpadu.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/spguru</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/spguru" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/spguru" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/spguru')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/spguru')">Salin URL</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==========================================
-           SECTOR 02: NEURAL SIMULATION & CODE ENGINE
+           KATEGORI 2: SIMULASI & PEMROGRAMAN
            ========================================== -->
-      <section class="sector-block" data-category="interactive">
-        <div class="sector-banner">
-          <h2 class="sector-title">
-            <span style="color: var(--neon-cyan);">✦</span>
-            <span class="word-reveal-title">SECTOR 02: NEURAL_SIMULATION & CODE_ENGINE</span>
+      <section class="category-section" data-category="interactive">
+        <div class="category-header-wrap">
+          <h2 class="category-title">
+            <span>💻</span>
+            <span class="word-reveal-title">Simulasi & Pemrograman Interaktif</span>
           </h2>
-          <span class="sector-tag">[02 ACTIVE NODES]</span>
+          <span class="cat-count-badge">2 Aplikasi</span>
         </div>
 
         <div class="cards-grid">
           <!-- 3. Simulasi Jaringan -->
-          <div class="holo-card" data-title="simulasi jaringan joyasality simulator topologi network cisco github pages" data-category="interactive">
+          <div class="neu-card" data-title="simulasi jaringan joyasality simulator topologi network cisco github pages" data-category="interactive">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_03 // SIMULATOR</span>
-                <span class="card-host-tag">GITHUB_PAGES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">🌐</div>
+                <span class="card-candy-tag tag-purple">GitHub Pages</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">Simulasi Jaringan</h3>
-                </div>
-                <p class="card-desc">Laboratorium virtual simulasi topologi jaringan komputer, perutean paket IP data, dan pemetaan arsitektur protokol.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://joyasality.github.io/simulasijaringan</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">Simulasi Jaringan</h3>
+                <p class="card-desc">Media interaktif seru untuk merancang topologi jaringan komputer, routing IP address, dan simulasi paket data.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 joyasality.github.io/simulasijaringan</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://joyasality.github.io/simulasijaringan" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://joyasality.github.io/simulasijaringan" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://joyasality.github.io/simulasijaringan')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://joyasality.github.io/simulasijaringan')">Salin URL</button>
             </div>
           </div>
 
           <!-- 4. Koding App -->
-          <div class="holo-card" data-title="koding app codjam coding logika pemrograman algoritma google sites" data-category="interactive">
+          <div class="neu-card" data-title="koding app codjam coding logika pemrograman algoritma google sites" data-category="interactive">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_04 // COMPUTE</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">⚡</div>
+                <span class="card-candy-tag tag-purple">Google Sites</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">Koding App (Codjam)</h3>
-                </div>
-                <p class="card-desc">Modul interaktif latihan logika pemrograman dasar, sintaksis algoritma, dan tantangan problem-solving komputasi.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/codjam</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">Koding App (Codjam)</h3>
+                <p class="card-desc">Modul praktik ramah pemula untuk belajar logika koding, pemahaman algoritma, dan tantangan interaktif.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/codjam</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/codjam" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/codjam" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/codjam')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/codjam')">Salin URL</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==========================================
-           SECTOR 03: EVALUATION & TELEMETRY
+           KATEGORI 3: EVALUASI & AKADEMIK
            ========================================== -->
-      <section class="sector-block" data-category="evaluasi">
-        <div class="sector-banner">
-          <h2 class="sector-title">
-            <span style="color: var(--neon-cyan);">✦</span>
-            <span class="word-reveal-title">SECTOR 03: EVALUATION_ARENA & METRICS</span>
+      <section class="category-section" data-category="evaluasi">
+        <div class="category-header-wrap">
+          <h2 class="category-title">
+            <span>📊</span>
+            <span class="word-reveal-title">Evaluasi, Ujian & Nilai Akademik</span>
           </h2>
-          <span class="sector-tag">[03 ACTIVE NODES]</span>
+          <span class="cat-count-badge">3 Aplikasi</span>
         </div>
 
         <div class="cards-grid">
           <!-- 5. Aplikasi Ujian -->
-          <div class="holo-card" data-title="aplikasi ujian apptes cbt ujian online tes penilaian google sites" data-category="evaluasi">
+          <div class="neu-card" data-title="aplikasi ujian apptes cbt ujian online tes penilaian google sites" data-category="evaluasi">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_05 // CBT_TEST</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">📝</div>
+                <span class="card-candy-tag tag-mint">Google Sites</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">Aplikasi Ujian</h3>
-                </div>
-                <p class="card-desc">Sistem Computer Based Test (CBT) terenkripsi untuk pelaksanaan penilaian berkala, asesmen capaian, dan ujian semester.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/apptes</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">Aplikasi Ujian</h3>
+                <p class="card-desc">Sistem Computer Based Test (CBT) responsif dan mudah digunakan untuk ujian harian, UTS, serta UAS daring.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/apptes</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/apptes" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/apptes" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/apptes')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/apptes')">Salin URL</button>
             </div>
           </div>
 
           <!-- 6. ProgresAkademik -->
-          <div class="holo-card" data-title="progresakademik cekrapor rapor hasil belajar nilai siswa google sites" data-category="evaluasi">
+          <div class="neu-card" data-title="progresakademik cekrapor rapor hasil belajar nilai siswa google sites" data-category="evaluasi">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_06 // TELEMETRY</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">📈</div>
+                <span class="card-candy-tag tag-mint">Google Sites</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">ProgresAkademik</h3>
-                </div>
-                <p class="card-desc">Portal audit capaian hasil belajar dan riwayat nilai rapor siswa secara transparan, terukur, dan akurat.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/cekrapor</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">ProgresAkademik</h3>
+                <p class="card-desc">Portal transparansi capaian nilai rapor, grafik histori belajar, dan pemantauan perkembangan prestasi siswa.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/cekrapor</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/cekrapor" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/cekrapor" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/cekrapor')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/cekrapor')">Salin URL</button>
             </div>
           </div>
 
           <!-- 7. CekNilai-App -->
-          <div class="holo-card" data-title="ceknilai-app nilaicek cek nilai transparansi skor tugas netlify" data-category="evaluasi">
+          <div class="neu-card" data-title="ceknilai-app nilaicek cek nilai transparansi skor tugas netlify" data-category="evaluasi">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_07 // QUICK_QUERY</span>
-                <span class="card-host-tag">NETLIFY_CORE</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">📋</div>
+                <span class="card-candy-tag tag-mint">Netlify App</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">CekNilai-App</h3>
-                </div>
-                <p class="card-desc">Antarmuka instan perayap skor praktikum dan rekapitulasi evaluasi tugas siswa dengan kecepatan komputasi tinggi.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://nilaicek-app.netlify.app</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">CekNilai-App</h3>
+                <p class="card-desc">Aplikasi pengecekan instan rekapitulasi nilai tugas mandiri dan praktikum dengan antarmuka yang bersih.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 nilaicek-app.netlify.app</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://nilaicek-app.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://nilaicek-app.netlify.app" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://nilaicek-app.netlify.app')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://nilaicek-app.netlify.app')">Salin URL</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==========================================
-           SECTOR 04: CYBER ARCADE & COGNITIVE QUEST
+           KATEGORI 4: GAME EDUKASI & ASAH OTAK
            ========================================== -->
-      <section class="sector-block" data-category="games">
-        <div class="sector-banner">
-          <h2 class="sector-title">
-            <span style="color: var(--neon-cyan);">✦</span>
-            <span class="word-reveal-title">SECTOR 04: CYBER_ARCADE & COGNITIVE_QUEST</span>
+      <section class="category-section" data-category="games">
+        <div class="category-header-wrap">
+          <h2 class="category-title">
+            <span>🎮</span>
+            <span class="word-reveal-title">Game Edukasi & Asah Otak</span>
           </h2>
-          <span class="sector-tag">[04 ACTIVE NODES]</span>
+          <span class="cat-count-badge">4 Aplikasi</span>
         </div>
 
         <div class="cards-grid">
           <!-- 8. Hangoroo Games -->
-          <div class="holo-card" data-title="hangoroo games tebak kata asah otak kuis game google sites" data-category="games">
+          <div class="neu-card" data-title="hangoroo games tebak kata asah otak kuis game google sites" data-category="games">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_08 // RETRO_GAME</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">🦘</div>
+                <span class="card-candy-tag tag-pink">Game Edukasi</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">Hangoroo Games</h3>
-                </div>
-                <p class="card-desc">Game tebak huruf dan adaptasi kuis kosakata materi untuk menguji reflek daya ingat dan penalaran istilah sains.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/hangorogame</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">Hangoroo Games</h3>
+                <p class="card-desc">Game tebak huruf dan kata adaptasi klasik yang menyenangkan untuk mengasah kosakata dan wawasan pengetahuan umum.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/hangorogame</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/hangorogame" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/hangorogame" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/hangorogame')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/hangorogame')">Salin URL</button>
             </div>
           </div>
 
           <!-- 9. Kuis Cari Kata -->
-          <div class="holo-card" data-title="kuis cari kata carikatalab word search puzzle kuis google sites" data-category="games">
+          <div class="neu-card" data-title="kuis cari kata carikatalab word search puzzle kuis google sites" data-category="games">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_09 // WORD_MATRIX</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">🔍</div>
+                <span class="card-candy-tag tag-pink">Word Search</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">Kuis Cari Kata</h3>
-                </div>
-                <p class="card-desc">Puzzle matriks huruf pengurai terminologi materi pembelajaran dengan tantangan pencarian cepat multi-arah.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/carikatalab</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">Kuis Cari Kata</h3>
+                <p class="card-desc">Permainan puzzle menemukan kata dan istilah tersembunyi di dalam matriks huruf yang melatih ketelitian mata.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/carikatalab</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/carikatalab" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/carikatalab" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/carikatalab')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/carikatalab')">Salin URL</button>
             </div>
           </div>
 
           <!-- 10. TTS Kuis -->
-          <div class="holo-card" data-title="tts kuis teka teki silang crossword kuis google sites" data-category="games">
+          <div class="neu-card" data-title="tts kuis teka teki silang crossword kuis google sites" data-category="games">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_10 // CROSS_LOGIC</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">🧩</div>
+                <span class="card-candy-tag tag-pink">Crossword</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">TTS Kuis</h3>
-                </div>
-                <p class="card-desc">Teka-teki silang digital interaktif berstandar silabus untuk menguji pemahaman definisi konsep dan fakta keilmuan.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/tts-quiz</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">TTS Kuis</h3>
+                <p class="card-desc">Teka-teki silang digital edukatif dengan kisi-kisi mendatar dan menurun untuk menguji daya ingat materi secara santai.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/tts-quiz</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/tts-quiz" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/tts-quiz" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/tts-quiz')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/tts-quiz')">Salin URL</button>
             </div>
           </div>
 
           <!-- 11. Kuis Cocok Kata -->
-          <div class="holo-card" data-title="kuis cocok kata matchkata jodohkan istilah definisi kuis google sites" data-category="games">
+          <div class="neu-card" data-title="kuis cocok kata matchkata jodohkan istilah definisi kuis google sites" data-category="games">
             <div>
-              <div class="card-telemetry-header">
-                <span class="card-id-badge">NODE_11 // SYNAPSE_MATCH</span>
-                <span class="card-host-tag">GOOGLE_SITES</span>
+              <div class="card-top-row">
+                <div class="card-icon-squish">🎯</div>
+                <span class="card-candy-tag tag-pink">Match Kata</span>
               </div>
-              <div class="card-content-area">
-                <div class="card-title-row">
-                  <span class="card-status-blip"></span>
-                  <h3 class="card-title-text">Kuis Cocok Kata</h3>
-                </div>
-                <p class="card-desc">Permainan pengkoneksi sinapsis istilah dan deskripsi fungsi yang melatih penalaran asosiasi logika siswa.</p>
-                <div class="url-chip-terminal">
-                  <span>> https://sites.google.com/view/matchkata</span>
+              <div class="card-body-content">
+                <h3 class="card-title-text">Kuis Cocok Kata</h3>
+                <p class="card-desc">Game menjodohkan pasangan istilah kunci dengan definisi yang tepat, melatih daya asosiasi dan logika konsep.</p>
+                <div class="neu-url-chip">
+                  <span>🔗 sites.google.com/view/matchkata</span>
                 </div>
               </div>
             </div>
-            <div class="card-actions-area">
-              <a href="https://sites.google.com/view/matchkata" target="_blank" rel="noopener noreferrer" class="btn-warp-launch" onclick="playCyberWarp()">
-                <span>EXECUTE</span>
+            <div class="card-footer-actions">
+              <a href="https://sites.google.com/view/matchkata" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+                <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="btn-copy-terminal" onclick="copyUrl('https://sites.google.com/view/matchkata')">COPY_URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/matchkata')">Salin URL</button>
             </div>
           </div>
         </div>
@@ -1350,67 +1244,65 @@
     </main>
   </div>
 
-  <!-- PWA SCI-FI DEPLOYMENT MODAL -->
-  <div class="pwa-modal-overlay" id="pwa-modal" onclick="if(event.target===this) closeInstallModal()">
-    <div class="pwa-modal-box">
+  <!-- PWA INSTALL MODAL (PLAYFUL NEUMORPHIC) -->
+  <div class="modal-overlay" id="pwa-modal" onclick="if(event.target===this) closeInstallModal()">
+    <div class="modal-box">
       <button class="modal-close-btn" onclick="closeInstallModal()">✕</button>
-      <div style="font-family: var(--font-cyber); font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 0.35rem;">
-        // LOCAL_NODE_INITIALIZATION
-      </div>
-      <h3 style="font-family: var(--font-cyber); font-size: 1.4rem; color: #fff; margin-bottom: 0.65rem;">
-        DEPLOY LOCAL CLIENT // PWA
+      <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">📲</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: #1e293b; margin-bottom: 0.5rem;">
+        Pasang di Layar HP
       </h3>
-      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
-        Inisialisasi pintasan Progressive Web App langsung ke layar utama perangkat genggam Anda tanpa gerbang unduhan eksternal.
+      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
+        Pasang aplikasi AppHub ke Home Screen smartphone kamu biar bisa dibuka cepat seperti aplikasi asli!
       </p>
 
-      <div class="modal-step-row">
-        <div class="step-hex-num">01</div>
-        <div style="font-size: 0.85rem; color: #cbd5e1;">
-          <strong>ANDROID (CHROME):</strong> Eksekusi tombol di bawah atau ketuk menu titik tiga (⋮) ➔ <strong>"Tambahkan ke Layar Utama"</strong>.
+      <div class="modal-step-card">
+        <div class="step-circle">1</div>
+        <div style="font-size: 0.9rem; color: #334155;">
+          <strong>Di Android (Chrome):</strong> Klik tombol hijau di bawah, atau pilih menu titik tiga (⋮) ➔ <strong>"Tambahkan ke Layar Utama"</strong>.
         </div>
       </div>
 
-      <div class="modal-step-row">
-        <div class="step-hex-num">02</div>
-        <div style="font-size: 0.85rem; color: #cbd5e1;">
-          <strong>IOS (SAFARI):</strong> Buka bilah navigasi <strong>Share</strong> ➔ pilih protokol <strong>"Add to Home Screen"</strong>.
+      <div class="modal-step-card">
+        <div class="step-circle">2</div>
+        <div style="font-size: 0.9rem; color: #334155;">
+          <strong>Di iPhone (Safari):</strong> Ketuk tombol <strong>Share</strong> (ikon panah kotak di bawah) ➔ pilih <strong>"Add to Home Screen"</strong>.
         </div>
       </div>
 
-      <button class="modal-btn-execute" id="modal-install-btn" onclick="triggerPWAInstall()">
-        INITIALIZE DEPLOYMENT NOW
+      <button class="modal-btn-install-now" id="modal-install-btn" onclick="triggerPWAInstall()">
+        Pasang Aplikasi Sekarang
       </button>
     </div>
   </div>
 
-  <!-- Futuristic Toast Notification -->
-  <div id="toast" class="toast-hud">
-    <span style="color: var(--neon-cyan); font-weight: bold;">[OK]</span>
-    <span id="toast-msg">TELEMETRY_LINK_COPIED</span>
+  <!-- Neumorphic Toast Notification -->
+  <div id="toast" class="toast-neu">
+    <span style="font-size: 1.3rem;">✨</span>
+    <span id="toast-msg">Tautan berhasil disalin!</span>
   </div>
 
   <!-- Footer -->
   <footer>
     <div class="container">
-      <div class="footer-pill-tech">SYSTEM ARCHITECTURE // FUTURISTIC HUD MATRIX</div>
-      <p style="font-family: var(--font-cyber); font-size: 0.95rem; color: #fff; margin-bottom: 0.4rem;">
-        CYBER-HUB // AUTONOMOUS TECH ECOSYSTEM
+      <div class="footer-bubble-pill">🎈 NEUMORPHISM PLAYFUL EDITION • 2026</div>
+      <p style="font-family: var(--font-display); font-size: 1.15rem; color: #1e293b; margin-bottom: 0.35rem;">
+        AppHub — Koleksi Aplikasi Edukasi Terpadu
       </p>
-      <p style="font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--text-dim);">
-        GSAP_SCROLLTRIGGER • MOTION_ONE • LENIS_ENGINE • PWA_ACTIVE
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Didukung oleh GSAP ScrollTrigger, Motion One, Lenis Smooth Scroll & Progressive Web App.
       </p>
     </div>
   </footer>
 
   <script>
     // ==========================================
-    // 1. WEB AUDIO CYBER SYNTHESIZER
+    // 1. PLAYFUL WEB AUDIO SYNTHESIZER (BUBBLE POP)
     // ==========================================
     let audioEnabled = true;
     let audioCtx = null;
 
-    function playCyberWarp() {
+    function playBubblePop() {
       if (!audioEnabled) return;
       try {
         if (!audioCtx) {
@@ -1424,20 +1316,19 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
 
-        // High-tech sci-fi blip / warp tone
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(300, now);
-        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.12);
-        osc.frequency.exponentialRampToValueAtTime(600, now + 0.25);
+        // Cute playful bubble pop pitch sweep: 400Hz -> 800Hz
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(380, now);
+        osc.frequency.exponentialRampToValueAtTime(850, now + 0.08);
 
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
 
         osc.start(now);
-        osc.stop(now + 0.28);
+        osc.stop(now + 0.15);
       } catch(e) {}
     }
 
@@ -1445,7 +1336,7 @@
       audioEnabled = !audioEnabled;
       const btn = document.getElementById('btn-sound');
       btn.textContent = audioEnabled ? '🔊' : '🔇';
-      showToast(audioEnabled ? 'AUDIO_FEEDBACK: ACTIVE' : 'AUDIO_FEEDBACK: MUTED');
+      showToast(audioEnabled ? 'Sound Efek Diaktifkan' : 'Sound Efek Dimatikan');
     }
 
     // ==========================================
@@ -1453,7 +1344,7 @@
     // ==========================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(e => console.log('SW Note:', e));
+        navigator.serviceWorker.register('./sw.js').catch(e => console.log('SW:', e));
       });
     }
 
@@ -1476,7 +1367,7 @@
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then((choiceResult) => {
           if (choiceResult.outcome === 'accepted') {
-            showToast('NODE_DEPLOYED_SUCCESSFULLY');
+            showToast('Aplikasi berhasil dipasang!');
             closeInstallModal();
           }
           deferredPrompt = null;
@@ -1488,17 +1379,18 @@
 
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
       const btn = document.getElementById('install-btn');
-      if (btn) btn.innerHTML = '<span>NODE_INSTALLED</span>';
+      if (btn) btn.innerHTML = '<span>✓ Terpasang</span>';
     }
 
     // ==========================================
     // 3. COPY URL HELPER
     // ==========================================
     function copyUrl(url) {
+      playBubblePop();
       navigator.clipboard.writeText(url).then(() => {
-        showToast("COPIED // " + url);
+        showToast("Tautan disalin: " + url);
       }).catch(() => {
-        showToast("LINK_COPIED_TO_CLIPBOARD");
+        showToast("Tautan berhasil disalin!");
       });
     }
 
@@ -1578,7 +1470,7 @@
             opacity: 1,
             duration: 0.75,
             stagger: 0.08,
-            ease: 'power3.out',
+            ease: 'back.out(1.5)',
             scrollTrigger: {
               trigger: titleEl,
               start: 'top 88%',
@@ -1598,37 +1490,37 @@
     // 6. MOTION (MOTION ONE): CARD ENTRY & HOVER
     // ==========================================
     function initMotionCards() {
-      const cards = document.querySelectorAll('.holo-card');
+      const cards = document.querySelectorAll('.neu-card');
 
       if (window.Motion && window.Motion.animate) {
         const { animate, inView } = window.Motion;
 
         cards.forEach((card, index) => {
           card.style.opacity = '0';
-          card.style.transform = 'translateY(35px)';
+          card.style.transform = 'translateY(35px) scale(0.96)';
 
           inView(card, () => {
             animate(
               card,
-              { opacity: [0, 1], transform: ['translateY(35px)', 'translateY(0px)'] },
-              { duration: 0.5, delay: (index % 3) * 0.09, easing: [0.16, 1, 0.3, 1] }
+              { opacity: [0, 1], transform: ['translateY(35px) scale(0.96)', 'translateY(0px) scale(1)'] },
+              { duration: 0.55, delay: (index % 3) * 0.09, easing: [0.34, 1.56, 0.64, 1] }
             );
           }, { margin: "0px 0px -40px 0px" });
 
-          // Futuristic Cyber Hover Lift
+          // Squishy Neumorphic Hover Lift
           card.addEventListener('mouseenter', () => {
             animate(
               card,
-              { transform: 'translateY(-6px)' },
-              { duration: 0.2, easing: [0.16, 1, 0.3, 1] }
+              { transform: 'translateY(-8px) scale(1.02)' },
+              { duration: 0.25, easing: [0.34, 1.56, 0.64, 1] }
             );
           });
 
           card.addEventListener('mouseleave', () => {
             animate(
               card,
-              { transform: 'translateY(0px)' },
-              { duration: 0.22, easing: [0.16, 1, 0.3, 1] }
+              { transform: 'translateY(0px) scale(1)' },
+              { duration: 0.25, easing: [0.34, 1.56, 0.64, 1] }
             );
           });
         });
@@ -1644,8 +1536,8 @@
     // 7. FILTER & SEARCH LOGIC
     // ==========================================
     const searchInput = document.getElementById('search-input');
-    const filterBtns = document.querySelectorAll('.filter-tab-btn');
-    const sections = document.querySelectorAll('.sector-block');
+    const filterBtns = document.querySelectorAll('.neu-filter-btn');
+    const sections = document.querySelectorAll('.category-section');
     const emptyState = document.getElementById('empty-state');
 
     let currentCategory = 'all';
@@ -1656,7 +1548,7 @@
 
       sections.forEach(section => {
         const sectionCat = section.getAttribute('data-category');
-        const sectionCards = section.querySelectorAll('.holo-card');
+        const sectionCards = section.querySelectorAll('.neu-card');
         let sectionVisibleCards = 0;
 
         const matchesCategory = (currentCategory === 'all' || currentCategory === sectionCat);

@@ -1,13 +1,13 @@
 {
-  "name": "CYBER-HUB // Futuristic Tech Suite",
-  "short_name": "CyberHub",
-  "description": "Futuristic Sci-Fi HUD Interface for 11 Learning, Simulation, and Exam Modules.",
+  "name": "AppHub — Playful Neumorphic Suite",
+  "short_name": "AppHub",
+  "description": "Koleksi aplikasi web pembelajaran, simulasi, ujian, dan game edukasi bergaya Neumorphism Playful.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#030712",
-  "theme_color": "#030712",
+  "background_color": "#eef2f7",
+  "theme_color": "#eef2f7",
   "categories": ["education", "utilities", "productivity", "games"],
   "icons": [
     {
