@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AppHub — Playful Neumorphic Suite</title>
-  
+
   <!-- PWA & Mobile Web Meta -->
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#eef2f7" />
@@ -17,14 +18,28 @@
   <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <style>
     /* Lenis Smooth Scroll */
-    html.lenis, html.lenis body { height: auto; }
-    .lenis.lenis-smooth { scroll-behavior: auto !important; }
-    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-    .lenis.lenis-stopped { overflow: hidden; }
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
 
     /* ============================================================
        NEUMORPHISM PLAYFUL DESIGN SYSTEM
@@ -33,7 +48,7 @@
       --bg: #eef2f7;
       --neu-dark: #d1d9e6;
       --neu-light: #ffffff;
-      
+
       --neu-flat: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
       --neu-flat-sm: 5px 5px 10px var(--neu-dark), -5px -5px 10px var(--neu-light);
       --neu-pressed: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
@@ -74,7 +89,7 @@
       flex-direction: column;
       overflow-x: hidden;
       /* Soft playful organic ambient glows */
-      background-image: 
+      background-image:
         radial-gradient(circle at 10% 20%, rgba(236, 72, 153, 0.06) 0%, transparent 40%),
         radial-gradient(circle at 90% 15%, rgba(59, 130, 246, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
@@ -225,8 +240,15 @@
     }
 
     @keyframes softBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
     }
 
     h1 {
@@ -513,11 +535,25 @@
       box-shadow: var(--neu-flat-sm);
     }
 
-    .tag-blue { color: var(--candy-blue); }
-    .tag-purple { color: var(--candy-purple); }
-    .tag-pink { color: var(--candy-pink); }
-    .tag-mint { color: var(--candy-mint); }
-    .tag-yellow { color: var(--candy-yellow); }
+    .tag-blue {
+      color: var(--candy-blue);
+    }
+
+    .tag-purple {
+      color: var(--candy-purple);
+    }
+
+    .tag-pink {
+      color: var(--candy-pink);
+    }
+
+    .tag-mint {
+      color: var(--candy-mint);
+    }
+
+    .tag-yellow {
+      color: var(--candy-yellow);
+    }
 
     .card-body-content {
       margin-bottom: 1.6rem;
@@ -793,13 +829,16 @@
       .cards-grid {
         grid-template-columns: 1fr;
       }
+
       .neu-controls-box {
         padding: 1.25rem;
       }
+
       .neu-filter-tabs {
         overflow-x: auto;
         padding-bottom: 0.25rem;
       }
+
       header {
         padding: 3rem 0 1.5rem;
       }
@@ -816,6 +855,7 @@
   <!-- 3. Lenis (Smooth Scroll) -->
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 </head>
+
 <body>
 
   <!-- Top Playful Neumorphic Navigation Bar -->
@@ -845,9 +885,11 @@
         <span>KOLEKSI 11 APLIKASI WEB EDUKASI</span>
       </div>
       <!-- GSAP Animated Title (Word by Word) -->
-      <h1 id="hero-title" class="word-reveal-title">Jelajahi Aplikasi <span class="candy-gradient-text">Seru & Edukatif</span></h1>
+      <h1 id="hero-title" class="word-reveal-title">Jelajahi Aplikasi <span class="candy-gradient-text">Seru &
+          Edukatif</span></h1>
       <p class="subtitle">
-        Kumpulan 11 portal materi pembelajaran, simulasi praktikum interaktif, ujian daring, dan game asah otak yang siap langsung kamu coba!
+        Kumpulan 11 portal materi pembelajaran, simulasi praktikum interaktif, ujian daring, dan game asah otak yang
+        siap langsung kamu coba!
       </p>
 
       <!-- Playful Neumorphic Stats Overview -->
@@ -880,12 +922,8 @@
     <div class="neu-controls-box">
       <div class="neu-search-wrapper">
         <span class="neu-search-icon">🔍</span>
-        <input 
-          type="text" 
-          id="search-input" 
-          class="neu-search-input" 
-          placeholder="Cari judul aplikasi, materi kuis, atau platform hosting..." 
-        />
+        <input type="text" id="search-input" class="neu-search-input"
+          placeholder="Cari judul aplikasi, materi kuis, atau platform hosting..." />
       </div>
 
       <div class="neu-filter-tabs" id="filter-tabs">
@@ -910,7 +948,8 @@
     <!-- Empty Search State -->
     <div class="empty-state" id="empty-state">
       <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">🎈</div>
-      <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: #1e293b; margin-bottom: 0.5rem;">Aplikasi Tidak Ditemukan</h3>
+      <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: #1e293b; margin-bottom: 0.5rem;">Aplikasi
+        Tidak Ditemukan</h3>
       <p style="color: var(--text-muted); font-weight: 500;">Yuk coba cari dengan kata kunci lain!</p>
     </div>
 
@@ -931,7 +970,8 @@
 
         <div class="cards-grid">
           <!-- 1. LMS -->
-          <div class="neu-card" data-title="lms enjoylab platform belajar e-learning online vercel" data-category="learning">
+          <div class="neu-card" data-title="lms enjoylab platform belajar e-learning online vercel"
+            data-category="learning">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">🎓</div>
@@ -939,14 +979,16 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">LMS Enjoylab</h3>
-                <p class="card-desc">Sistem Manajemen Pembelajaran digital interaktif untuk materi kelas, penugasan praktis, dan diskusi siswa.</p>
+                <p class="card-desc">Sistem Manajemen Pembelajaran digital interaktif untuk materi kelas, penugasan
+                  praktis, dan diskusi siswa.</p>
                 <div class="neu-url-chip">
                   <span>🔗 enjoylab.vercel.app</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://enjoylab.vercel.app" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://enjoylab.vercel.app" target="_blank" rel="noopener noreferrer" class="neu-launch-btn"
+                onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
@@ -955,7 +997,8 @@
           </div>
 
           <!-- 2. Siap Guru -->
-          <div class="neu-card" data-title="siap guru spguru portal perangkat ajar guru rpp google sites" data-category="learning">
+          <div class="neu-card" data-title="siap guru spguru portal perangkat ajar guru rpp google sites"
+            data-category="learning">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">👨‍🏫</div>
@@ -963,14 +1006,16 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">Siap Guru</h3>
-                <p class="card-desc">Pusat dokumentasi kurikulum pengajaran, modul pedagogik, administrasi guru, dan panduan belajar terpadu.</p>
+                <p class="card-desc">Pusat dokumentasi kurikulum pengajaran, modul pedagogik, administrasi guru, dan
+                  panduan belajar terpadu.</p>
                 <div class="neu-url-chip">
                   <span>🔗 sites.google.com/view/spguru</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/spguru" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://sites.google.com/view/spguru" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
@@ -994,7 +1039,8 @@
 
         <div class="cards-grid">
           <!-- 3. Simulasi Jaringan -->
-          <div class="neu-card" data-title="simulasi jaringan joyasality simulator topologi network cisco github pages" data-category="interactive">
+          <div class="neu-card" data-title="simulasi jaringan joyasality simulator topologi network cisco github pages"
+            data-category="interactive">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">🌐</div>
@@ -1002,23 +1048,27 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">Simulasi Jaringan</h3>
-                <p class="card-desc">Media interaktif seru untuk merancang topologi jaringan komputer, routing IP address, dan simulasi paket data.</p>
+                <p class="card-desc">Media interaktif seru untuk merancang topologi jaringan komputer, routing IP
+                  address, dan simulasi paket data.</p>
                 <div class="neu-url-chip">
                   <span>🔗 joyasality.github.io/simulasijaringan</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://joyasality.github.io/simulasijaringan" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://joyasality.github.io/simulasijaringan" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="neu-copy-btn" onclick="copyUrl('https://joyasality.github.io/simulasijaringan')">Salin URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://joyasality.github.io/simulasijaringan')">Salin
+                URL</button>
             </div>
           </div>
 
           <!-- 4. Koding App -->
-          <div class="neu-card" data-title="koding app codjam coding logika pemrograman algoritma google sites" data-category="interactive">
+          <div class="neu-card" data-title="koding app codjam coding logika pemrograman algoritma google sites"
+            data-category="interactive">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">⚡</div>
@@ -1026,14 +1076,16 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">Koding App (Codjam)</h3>
-                <p class="card-desc">Modul praktik ramah pemula untuk belajar logika koding, pemahaman algoritma, dan tantangan interaktif.</p>
+                <p class="card-desc">Modul praktik ramah pemula untuk belajar logika koding, pemahaman algoritma, dan
+                  tantangan interaktif.</p>
                 <div class="neu-url-chip">
                   <span>🔗 sites.google.com/view/codjam</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/codjam" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://sites.google.com/view/codjam" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
@@ -1057,7 +1109,8 @@
 
         <div class="cards-grid">
           <!-- 5. Aplikasi Ujian -->
-          <div class="neu-card" data-title="aplikasi ujian apptes cbt ujian online tes penilaian google sites" data-category="evaluasi">
+          <div class="neu-card" data-title="aplikasi ujian apptes cbt ujian online tes penilaian google sites"
+            data-category="evaluasi">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">📝</div>
@@ -1065,14 +1118,16 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">Aplikasi Ujian</h3>
-                <p class="card-desc">Sistem Computer Based Test (CBT) responsif dan mudah digunakan untuk ujian harian, UTS, serta UAS daring.</p>
+                <p class="card-desc">Sistem Computer Based Test (CBT) responsif dan mudah digunakan untuk ujian harian,
+                  UTS, serta UAS daring.</p>
                 <div class="neu-url-chip">
                   <span>🔗 sites.google.com/view/apptes</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/apptes" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://sites.google.com/view/apptes" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
@@ -1081,7 +1136,8 @@
           </div>
 
           <!-- 6. ProgresAkademik -->
-          <div class="neu-card" data-title="progresakademik cekrapor rapor hasil belajar nilai siswa google sites" data-category="evaluasi">
+          <div class="neu-card" data-title="progresakademik cekrapor rapor hasil belajar nilai siswa google sites"
+            data-category="evaluasi">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">📈</div>
@@ -1089,23 +1145,26 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">ProgresAkademik</h3>
-                <p class="card-desc">Portal transparansi capaian nilai rapor, grafik histori belajar, dan pemantauan perkembangan prestasi siswa.</p>
+                <p class="card-desc">Portal transparansi capaian nilai rapor, grafik histori belajar, dan pemantauan
+                  perkembangan prestasi siswa.</p>
                 <div class="neu-url-chip">
-                  <span>🔗 sites.google.com/view/cekrapor</span>
+                  <span>🔗 progres-akademik.netlify.app</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/cekrapor" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://progres-akademik.netlify.app" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/cekrapor')">Salin URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://progres-akademik.netlify.app')">Salin URL</button>
             </div>
           </div>
 
           <!-- 7. CekNilai-App -->
-          <div class="neu-card" data-title="ceknilai-app nilaicek cek nilai transparansi skor tugas netlify" data-category="evaluasi">
+          <div class="neu-card" data-title="ceknilai-app nilaicek cek nilai transparansi skor tugas netlify"
+            data-category="evaluasi">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">📋</div>
@@ -1113,14 +1172,16 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">CekNilai-App</h3>
-                <p class="card-desc">Aplikasi pengecekan instan rekapitulasi nilai tugas mandiri dan praktikum dengan antarmuka yang bersih.</p>
+                <p class="card-desc">Aplikasi pengecekan instan rekapitulasi nilai tugas mandiri dan praktikum dengan
+                  antarmuka yang bersih.</p>
                 <div class="neu-url-chip">
                   <span>🔗 nilaicek-app.netlify.app</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://nilaicek-app.netlify.app" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://nilaicek-app.netlify.app" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
@@ -1144,7 +1205,8 @@
 
         <div class="cards-grid">
           <!-- 8. Hangoroo Games -->
-          <div class="neu-card" data-title="hangoroo games tebak kata asah otak kuis game google sites" data-category="games">
+          <div class="neu-card" data-title="hangoroo games tebak kata asah otak kuis game google sites"
+            data-category="games">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">🦘</div>
@@ -1152,23 +1214,27 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">Hangoroo Games</h3>
-                <p class="card-desc">Game tebak huruf dan kata adaptasi klasik yang menyenangkan untuk mengasah kosakata dan wawasan pengetahuan umum.</p>
+                <p class="card-desc">Game tebak huruf dan kata adaptasi klasik yang menyenangkan untuk mengasah kosakata
+                  dan wawasan pengetahuan umum.</p>
                 <div class="neu-url-chip">
                   <span>🔗 sites.google.com/view/hangorogame</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/hangorogame" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://sites.google.com/view/hangorogame" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/hangorogame')">Salin URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/hangorogame')">Salin
+                URL</button>
             </div>
           </div>
 
           <!-- 9. Kuis Cari Kata -->
-          <div class="neu-card" data-title="kuis cari kata carikatalab word search puzzle kuis google sites" data-category="games">
+          <div class="neu-card" data-title="kuis cari kata carikatalab word search puzzle kuis google sites"
+            data-category="games">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">🔍</div>
@@ -1176,23 +1242,27 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">Kuis Cari Kata</h3>
-                <p class="card-desc">Permainan puzzle menemukan kata dan istilah tersembunyi di dalam matriks huruf yang melatih ketelitian mata.</p>
+                <p class="card-desc">Permainan puzzle menemukan kata dan istilah tersembunyi di dalam matriks huruf yang
+                  melatih ketelitian mata.</p>
                 <div class="neu-url-chip">
                   <span>🔗 sites.google.com/view/carikatalab</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/carikatalab" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://sites.google.com/view/carikatalab" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/carikatalab')">Salin URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/carikatalab')">Salin
+                URL</button>
             </div>
           </div>
 
           <!-- 10. TTS Kuis -->
-          <div class="neu-card" data-title="tts kuis teka teki silang crossword kuis google sites" data-category="games">
+          <div class="neu-card" data-title="tts kuis teka teki silang crossword kuis google sites"
+            data-category="games">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">🧩</div>
@@ -1200,23 +1270,27 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">TTS Kuis</h3>
-                <p class="card-desc">Teka-teki silang digital edukatif dengan kisi-kisi mendatar dan menurun untuk menguji daya ingat materi secara santai.</p>
+                <p class="card-desc">Teka-teki silang digital edukatif dengan kisi-kisi mendatar dan menurun untuk
+                  menguji daya ingat materi secara santai.</p>
                 <div class="neu-url-chip">
                   <span>🔗 sites.google.com/view/tts-quiz</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/tts-quiz" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://sites.google.com/view/tts-quiz" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/tts-quiz')">Salin URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/tts-quiz')">Salin
+                URL</button>
             </div>
           </div>
 
           <!-- 11. Kuis Cocok Kata -->
-          <div class="neu-card" data-title="kuis cocok kata matchkata jodohkan istilah definisi kuis google sites" data-category="games">
+          <div class="neu-card" data-title="kuis cocok kata matchkata jodohkan istilah definisi kuis google sites"
+            data-category="games">
             <div>
               <div class="card-top-row">
                 <div class="card-icon-squish">🎯</div>
@@ -1224,18 +1298,21 @@
               </div>
               <div class="card-body-content">
                 <h3 class="card-title-text">Kuis Cocok Kata</h3>
-                <p class="card-desc">Game menjodohkan pasangan istilah kunci dengan definisi yang tepat, melatih daya asosiasi dan logika konsep.</p>
+                <p class="card-desc">Game menjodohkan pasangan istilah kunci dengan definisi yang tepat, melatih daya
+                  asosiasi dan logika konsep.</p>
                 <div class="neu-url-chip">
                   <span>🔗 sites.google.com/view/matchkata</span>
                 </div>
               </div>
             </div>
             <div class="card-footer-actions">
-              <a href="https://sites.google.com/view/matchkata" target="_blank" rel="noopener noreferrer" class="neu-launch-btn" onclick="playBubblePop()">
+              <a href="https://sites.google.com/view/matchkata" target="_blank" rel="noopener noreferrer"
+                class="neu-launch-btn" onclick="playBubblePop()">
                 <span>Buka App</span>
                 <span>➔</span>
               </a>
-              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/matchkata')">Salin URL</button>
+              <button class="neu-copy-btn" onclick="copyUrl('https://sites.google.com/view/matchkata')">Salin
+                URL</button>
             </div>
           </div>
         </div>
@@ -1259,14 +1336,16 @@
       <div class="modal-step-card">
         <div class="step-circle">1</div>
         <div style="font-size: 0.9rem; color: #334155;">
-          <strong>Di Android (Chrome):</strong> Klik tombol hijau di bawah, atau pilih menu titik tiga (⋮) ➔ <strong>"Tambahkan ke Layar Utama"</strong>.
+          <strong>Di Android (Chrome):</strong> Klik tombol hijau di bawah, atau pilih menu titik tiga (⋮) ➔
+          <strong>"Tambahkan ke Layar Utama"</strong>.
         </div>
       </div>
 
       <div class="modal-step-card">
         <div class="step-circle">2</div>
         <div style="font-size: 0.9rem; color: #334155;">
-          <strong>Di iPhone (Safari):</strong> Ketuk tombol <strong>Share</strong> (ikon panah kotak di bawah) ➔ pilih <strong>"Add to Home Screen"</strong>.
+          <strong>Di iPhone (Safari):</strong> Ketuk tombol <strong>Share</strong> (ikon panah kotak di bawah) ➔ pilih
+          <strong>"Add to Home Screen"</strong>.
         </div>
       </div>
 
@@ -1311,7 +1390,7 @@
         if (audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
-        
+
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1329,7 +1408,7 @@
 
         osc.start(now);
         osc.stop(now + 0.15);
-      } catch(e) {}
+      } catch (e) { }
     }
 
     function toggleAudio() {
@@ -1426,23 +1505,23 @@
     // ==========================================
     function initGsapWordReveal() {
       const titleElements = document.querySelectorAll('.word-reveal-title');
-      
+
       titleElements.forEach(el => {
         const rawText = el.innerText.trim();
         const words = rawText.split(/\s+/);
         el.innerHTML = '';
-        
+
         words.forEach((word, index) => {
           const mask = document.createElement('span');
           mask.className = 'word-mask';
-          
+
           const textSpan = document.createElement('span');
           textSpan.className = 'word-text';
           textSpan.textContent = word;
-          
+
           mask.appendChild(textSpan);
           el.appendChild(mask);
-          
+
           if (index < words.length - 1) {
             el.appendChild(document.createTextNode(' '));
           }
@@ -1464,7 +1543,7 @@
 
         titleElements.forEach(titleEl => {
           const words = titleEl.querySelectorAll('.word-text');
-          
+
           gsap.to(words, {
             y: '0%',
             opacity: 1,
@@ -1612,4 +1691,5 @@
     }
   </script>
 </body>
+
 </html>
