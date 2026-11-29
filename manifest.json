@@ -1,14 +1,14 @@
 {
-  "name": "Portal Aplikasi Edukasi",
+  "name": "AppHub OS — Suite Aplikasi Edukasi",
   "short_name": "AppHub",
   "description": "Koleksi aplikasi web pembelajaran, simulasi, ujian, dan game edukasi terpadu.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fffdf0",
-  "theme_color": "#fffdf0",
-  "categories": ["education", "utilities", "productivity"],
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "categories": ["education", "utilities", "productivity", "games"],
   "icons": [
     {
       "src": "icons/icon-192.png",
