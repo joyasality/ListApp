@@ -23,7 +23,7 @@ Web hub interaktif dan modern berbasis **Modern Neo-Brutalism** yang merangkum 1
 
 ### 📊 Evaluasi, Ujian & Nilai Akademik
 5. **Aplikasi Ujian** — `https://sites.google.com/view/apptes`
-6. **ProgresAkademik** — `https://sites.google.com/view/cekrapor`
+6. **ProgresAkademik** — `https://cek-akademik.vercel.app/`
 7. **CekNilai-App** — `https://nilaicek-app.netlify.app`
 
 ### 🎮 Game Edukasi & Asah Otak
